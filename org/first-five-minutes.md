@@ -130,4 +130,4 @@ On 25 December 2026:
 - Nobody has the emergency key. The door for it stands, and a practice app went back through it in two seconds, with a key made for the test.
 - A new version without Pave has no way yet.
 - An image was blocked by hand in all three clusters and freed again, with a number that no image has. Nobody has done it with GitHub really down.
-- When the whole computer is off, nobody is called. GitHub's own clock should start the small program that looks for that. So far it has not started it once: only Pave did, and Pave is off then too.
+- When the whole computer is off, nobody is called. A small program at GitHub looks for that. GitHub's own clock should start it, but comes hours late or not at all. So Pave starts it each hour, and Pave is off then too.
