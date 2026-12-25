@@ -144,7 +144,6 @@ In `~/pavedroads`:
 On 25 December 2026:
 
 - Nobody has made a key service again, renewed a file, or opened the approval machine with the copy after a real loss.
-- That the copy lies in two places that are not the computer is not confirmed.
 - A copy that only two people together can open is planned.
 - The door for the emergency key stands, and no real person has a key for it.
 - Whoever holds the whole computer holds its keys. Only a key service outside the computer would change that, and it [costs money](costs.md).

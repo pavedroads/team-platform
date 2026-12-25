@@ -26,7 +26,7 @@ The people, the companies and the incidents on these pages are invented.
 
 ## What never stands here
 
-No secret, no customer, no incident, no open flaw. Everybody can read these pages. You found a flaw? [Tell us in private](https://github.com/pavedroads/.github/blob/main/SECURITY.md).
+No secret, no customer's name, no open flaw. What went wrong may stand here once it is over. Everybody can read these pages. You found a flaw? [Tell us in private](https://github.com/pavedroads/.github/blob/main/SECURITY.md).
 
 ## Not there yet
 

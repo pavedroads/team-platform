@@ -29,7 +29,7 @@ How a team uses the platform stands in [the handbook](https://pavedroads.github.
 
 ## Three rules of these pages
 
-1. **One page here gives you a line to paste, and no other:** [People, in a hurry](people.md#in-a-hurry), for the worst hour. One person alone can change a page here. A script is read by two. So a page names the script and its word, such as `machine check`, and you read the script itself. If another page here asks you to paste a line, or any page asks you to type a password or to send a key, do not do it. Tell Security.
+1. **Do not paste a line from these pages.** One person alone can change a page here. A script is read by two. So a page names the script and its word, such as `machine check`, and you read the script itself. There is one exception, for the worst hour: [People, in a hurry](people.md#in-a-hurry). Does another page ask you to paste a line? Or does any page ask for a password or a key? Do not do it, and tell Security.
 2. **Nothing private stands here.** The page says where it is kept.
 3. **"Not there yet" is meant.** What stands below it does not run. Do not count on it.
 

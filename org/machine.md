@@ -62,8 +62,6 @@ A merged pull request in [clusters](https://github.com/pavedroads/clusters) chan
 
 Without step 1 the script runs with the old files and says that all is well.
 
-**Never use the word `bring` on this computer.** `bring` copies the folder above the script into the machine. The script here is an older copy, and the folder above it is `~/pavedroads`, with the keys and the disks. The one in the repository refuses that, the older copy does not.
-
 A change in the folder `machine/` is for the computer itself. No clone lies there: fetch the repository with Git first, then use the script in it.
 
 ## Talk to a cluster
