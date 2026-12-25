@@ -92,8 +92,8 @@ It is a [public preview](https://docs.github.com/en/actions/how-tos/secure-your-
 
 On 25 December 2026:
 
-- The two hourly checks are new, and none of their runs has ended well yet: [people](https://github.com/pavedroads/org/actions/workflows/people.yml), [settings](https://github.com/pavedroads/org/actions/workflows/settings.yml). Until the last run of each is green, look at both lists of buttons by hand.
+- The hourly check of [settings](https://github.com/pavedroads/org/actions/workflows/settings.yml) ends well. The one of [people](https://github.com/pavedroads/org/actions/workflows/people.yml) ends red until an owner has done by hand what its last lines name.
 - The check on people only adds. An owner takes somebody out by hand.
-- The rules on `main` are in no repository yet. The check `approval` and the rule for versions come last.
+- The rules on `main` stand in every public repository of ours. The check `approval` comes repository by repository, and the five apps have it. The rule for versions is still missing where our own tools are made, such as `pave` and `workflows`.
 - The first keys of the three Apps without a key are not thrown away.
 - Nobody has renewed the key of an App in this way yet.

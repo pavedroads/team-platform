@@ -37,4 +37,4 @@ A short name, then `what`, `day`, `who` (`platform` or `security`), `page`, and 
 
 ## Not there yet
 
-On 25 December 2026 Pave does not open an issue 30 days before. Until it does, somebody from Platform reads the file on the first Monday of each month.
+On 25 December 2026 Pave does not read this file. It reads the last days of partners, exceptions, guests and images each morning, and nothing else. So somebody from Platform reads this file on the first Monday of each month.

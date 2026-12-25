@@ -30,6 +30,6 @@ No secret, no customer, no incident, no open flaw. Everybody can read these page
 
 ## Not there yet
 
-These pages are from 25 December 2026. On that day we were still building the platform, and `pave` with it. [What runs today](https://pavedroads.github.io/handbook/look-up/what-runs-today/) is the list that counts.
+These pages are from 25 December 2026, the first day of the platform. Pave, the page for a yes and the alarms run since then. Much of what is on these pages nobody has done in earnest yet, and each page says so at its end. [What runs today](https://pavedroads.github.io/handbook/look-up/what-runs-today/) is the list that counts.
 
 Our wikis and the handbook are [one site with one search](https://pavedroads.github.io/handbook/teams/).

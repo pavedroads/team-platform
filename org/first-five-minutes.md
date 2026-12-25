@@ -38,7 +38,7 @@ While this lasts nobody can say yes either. Production goes on.
 
 1. Look at [GitHub's own status](https://www.githubstatus.com). Without GitHub no new version goes out: wait.
 2. `check` inside `clusters`. Then [start Pave's programs again](machine.md#talk-to-a-cluster): in `pave` and, for the one that brings versions to the clusters, in `flux-system`.
-3. An app has to go back now: **the way by hand is not there yet.** Wait for Pave. It harms customers, and you can't wait? Then two things are left. Nobody has tried the first: [block its image](#a-stranger-is-inside), and take its pods in production away, so that no new one starts. The last one is `power off` inside `clusters`: it stops all of production.
+3. An app has to go back now, or to stop: open `http://by-hand.production.pavedroads.localhost:7080` and touch your emergency key. [How it goes](https://pavedroads.github.io/handbook/do/go-back-by-hand/). **On 25 December 2026 no real person has such a key yet.** Without one, wait for Pave. It harms customers, and you can't wait? Then two things are left. Nobody has tried the first: [block its image](#a-stranger-is-inside), and take its pods in production away, so that no new one starts. The last one is `power off` inside `clusters`: it stops all of production.
 4. A new version has to go out now: **not there yet either.** It waits for Pave.
 
 The page for a yes still works. Everything that waited goes on when Pave is back.
@@ -72,7 +72,7 @@ Do not wait until you are sure. Go to [the first move for each key](keys.md#a-ke
 | Switch | What it stops | What goes on |
 |---|---|---|
 | [Stop one app](https://pavedroads.github.io/handbook/do/stop-something/) | that app | everything else |
-| Block one image: its line into `rules/security/blocked.yaml` in `/srv/clusters`, then `rules/up rules`. On the same day the same line goes by pull request into [`blocked.yaml`](https://github.com/pavedroads/guardrails/blob/main/blocked.yaml) and into that file of [clusters](https://github.com/pavedroads/clusters/blob/main/rules/security/blocked.yaml), or the next change takes it out again | every new start of that image | a copy that runs already |
+| Block one image: one person of Security, on [the page for a bad hour](http://approve.pavedroads.localhost:7080/hurry/block). The clusters hear of it from `main` of [`blocked.yaml`](https://github.com/pavedroads/guardrails/blob/main/blocked.yaml), within five minutes. So the line has to stand there too: two people bring it in, one of them from Security | every new start of that image | a copy that runs already |
 | Suspend the App `pave` on GitHub (an owner, in the settings of the organisation) | everything that Pave does on GitHub | production |
 | `machine compose stop approval` | every new version in production, every alarm | production |
 | Set Keycloak to [0 copies](machine.md#talk-to-a-cluster) | every sign-in, within ten minutes | production |
@@ -88,5 +88,6 @@ Do not wait until you are sure. Go to [the first move for each key](keys.md#a-ke
 On 25 December 2026:
 
 - Nobody has followed this page in earnest. What it says about "goes on" is how it is built. Each part has to be broken on purpose once: see [The calendar](calendar.md).
-- Pave, the page for a yes and the alarms are being built.
-- Going back by hand has no program yet, and neither has a new version without Pave.
+- Nobody has the emergency key. The door for it stands, and a practice app went back through it in two seconds, with a key made for the test.
+- A new version without Pave has no way yet.
+- While GitHub is down too, nobody can block an image: the clusters read the list from there.
