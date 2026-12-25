@@ -65,10 +65,10 @@ You need this when its key is lost, or when an App needs a new key.
 **The approval machine.** Two people, one from Platform and one from Security. Choose a quiet hour.
 
 1. On `approval`: stop OpenBao, empty `/opt/openbao/data`, start OpenBao. It makes a new `permit` and a new `pave-approval-calls`.
-2. `key-service/up app` brings in the key of the App, from a new file. The script lies in `approval/` of [guardrails](https://github.com/pavedroads/guardrails).
+2. `key-service/up app` brings in the key of the App, from a new file. The script lies in `approval/` of [security-guardrails](https://github.com/pavedroads/security-guardrails).
 3. Start the unit `pave-approval` again. It would use its old pass for up to 16 minutes.
 4. `key-service/up public FOLDER` writes two public halves into that folder: `permit.pub` and `approval.jwks.json`.
-5. Both go to `rules/trust/` in [clusters](https://github.com/pavedroads/clusters), in one pull request that Security reads. [Bring it in](machine.md#how-a-change-gets-in) with these steps: `rules/up rules`, `up programs`, `up letters`.
+5. Both go to `rules/trust/` in [platform-clusters](https://github.com/pavedroads/platform-clusters), in one pull request that Security reads. [Bring it in](machine.md#how-a-change-gets-in) with these steps: `rules/up rules`, `up programs`, `up letters`.
 6. [Start again](machine.md#talk-to-a-cluster) `people`, `letterbox-production` and, once it is there, `pave-api`. They may read the new halves only when they start.
 7. Put every app live once more. Old permits do not count any more, so until then no new copy of an app starts in production. What runs goes on.
 
@@ -85,11 +85,11 @@ All in `/srv/secrets`. Only the user `demo` reads them. To renew one: take the f
 | File | What it opens | A new one |
 |---|---|---|
 | `store/filler.password` | adds images to both of our stores | take the container `filler` away too, then `up images signed_store` |
-| `store/approval.password` | adds permits to the signed store | `up images signed_store`. Then `approval/up store` on the approval machine, from [guardrails](https://github.com/pavedroads/guardrails/blob/main/approval/up). It takes by standard input the password, a new line, and `store/ca.crt` |
+| `store/approval.password` | adds permits to the signed store | `up images signed_store`. Then `approval/up store` on the approval machine, from [security-guardrails](https://github.com/pavedroads/security-guardrails/blob/main/approval/up). It takes by standard input the password, a new line, and `store/ca.crt` |
 | `store/ca.key`, `store/tls.key` | the certificate of that store | [Certificates](certificates.md#our-store-of-signed-images) |
 | `openbao-CLUSTER.key` | the key service of a cluster | never alone, see above |
 | `pave/news.pem` | what [org](https://github.com/pavedroads/org) locks for Pave: who was in a team without a line, and each night a copy of the boards | `up programs`. It prints a new public half: that goes into `settings/pave.pub` of `org` |
-| `agents/model-headers` | what the maker of a language model wants with each call of our agents, its key too. Empty today: a stand-in answers | `agents/up key`. [All steps](https://github.com/pavedroads/clusters/blob/main/agents/when-there-is-a-key.md) |
+| `agents/model-headers` | what the maker of a language model wants with each call of our agents, its key too. Empty today: a stand-in answers | `agents/up key`. [All steps](https://github.com/pavedroads/platform-clusters/blob/main/agents/when-there-is-a-key.md) |
 | `files/` | the box with files and copies of data. `admin` reads all of it, each `copies-` account only adds | take the whole folder and the container `files` away, then `up files`. The new `copies-` values also go on the shelf `platform/copies`, with `put-secret` |
 | `opensearch-admin`, `internal_users.yml` | every line that a program wrote. The second file is made from the first | no way is worked out yet |
 | `signals/` | brings figures and traces of `nonprod` and `production` to `platform`, reads none | take the whole folder away, then `up door collect`. Then `check`: figures have to come from all three clusters |
@@ -98,7 +98,7 @@ All in `/srv/secrets`. Only the user `demo` reads them. To renew one: take the f
 | `sign-in/seed` | the passwords of all invented people | [A new seed](sign-in.md#5-a-new-seed) |
 | `sign-in/github-client-secret` | our sign-in may ask GitHub who somebody is | [The App that people sign in with](sign-in.md#1-the-app-that-people-sign-in-with) |
 | `portal/` | the portal and the sign-in know each other | `sign-in/up`, then `sign-in/up settings` |
-| `letters/` | opens a secret that a team sent for an app | `up letters`. It prints a new public half: that goes into `letterbox/keys/` of [clusters](https://github.com/pavedroads/clusters), and into a new version of the command `pave`. Then [start the letterbox again](machine.md#talk-to-a-cluster) |
+| `letters/` | opens a secret that a team sent for an app | `up letters`. It prints a new public half: that goes into `letterbox/keys/` of [platform-clusters](https://github.com/pavedroads/platform-clusters), and into a new version of the command `pave`. Then [start the letterbox again](machine.md#talk-to-a-cluster) |
 
 Choose a quiet hour for `up collect`: it can start the network inside `nonprod` and `production` anew.
 

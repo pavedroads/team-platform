@@ -8,7 +8,7 @@ Today the organisation pays for one thing: the domain. The computer and its powe
 |---|---|
 | the organisation on GitHub | plan Free, without a paid seat |
 | builds, images, the site, signatures | free for public repositories |
-| our one private repository, `porthos-results` | Free holds $12 of computing and 500 MB of storage a month for private ones |
+| our one private repository, `security-porthos-results` | Free holds $12 of computing and 500 MB of storage a month for private ones |
 | everything that runs in the clusters | open source, on a computer of our own |
 | certificates | Let's Encrypt, and our own |
 

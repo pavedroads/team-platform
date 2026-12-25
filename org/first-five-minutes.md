@@ -63,7 +63,7 @@ Production stands on two nodes. Each app has copies on both, and each database s
 2. One is missing? **Start it within five minutes.** After that Kubernetes moves its programs to the other node. That one has no room for them, and then almost nothing answers. The program `k3d` in `/srv/tools` starts it, with its words `cluster start` and the name `production`. `power on` would stop all three clusters first.
 3. The five minutes are over? Start it all the same. On that day the payments that had waited went through after two minutes, and all was well after four and a half.
 4. **Never give the other node more memory with Docker alone.** Kubernetes goes on counting with the old number, and sends more programs away. We did it, and took it back.
-5. Both are up again? Look where the copies of the apps stand. All copies of one app can be on the same node now. When one copy after the other starts anew, they stand on both again. No script in `clusters` does that yet.
+5. Both are up again? Look where the copies of the apps stand. All copies of one app can be on the same node now. When one copy after the other starts anew, they stand on both again. No script in `platform-clusters` does that yet.
 
 ## An app fails
 
@@ -85,7 +85,7 @@ The copies lie outside the clusters, and for seven days the store lets nobody de
 - **It was the sign-in?** Whoever was put out in the lost minutes is in again: [put them out](people.md#in-a-hurry) once more.
 - **It was Pave's?** Its run records of the lost minutes still stand in the copy of the records. The next night Security hears that the two differ, and that is right.
 
-Everything else about that day stands [beside the script](https://github.com/pavedroads/clusters/blob/main/copies/README.md).
+Everything else about that day stands [beside the script](https://github.com/pavedroads/platform-clusters/blob/main/copies/README.md).
 
 ## A key may be known
 
@@ -99,7 +99,7 @@ Do not wait until you are sure. Go to [the first move for each key](keys.md#a-ke
 | Switch | What it stops | What goes on |
 |---|---|---|
 | [Stop one app](https://pavedroads.github.io/handbook/do/stop-something/) | that app | everything else |
-| Block one image: one person of Security, on [the page for a bad hour](http://approve.pavedroads.localhost:7080/hurry/block). The clusters hear of it from `main` of [`blocked.yaml`](https://github.com/pavedroads/guardrails/blob/main/blocked.yaml), within five minutes. Pave or GitHub is down? See [below](#block-an-image-by-hand) | every new start of that image | a copy that runs already |
+| Block one image: one person of Security, on [the page for a bad hour](http://approve.pavedroads.localhost:7080/hurry/block). The clusters hear of it from `main` of [`blocked.yaml`](https://github.com/pavedroads/security-guardrails/blob/main/blocked.yaml), within five minutes. Pave or GitHub is down? See [below](#block-an-image-by-hand) | every new start of that image | a copy that runs already |
 | Suspend the App `pave` on GitHub (an owner, in the settings of the organisation) | everything that Pave does on GitHub | production |
 | `machine compose stop approval` | every new version in production, every alarm | production |
 | Set Keycloak to [0 copies](machine.md#talk-to-a-cluster) | every sign-in, within five minutes | production |
@@ -119,7 +119,7 @@ For the hour in which Pave or GitHub is down. Somebody from Platform does it ins
 3. As soon as GitHub answers, the same line goes onto `main` of `blocked.yaml`: two people bring it in, one of them from Security. Without it an alarm asks after an hour why the line stands only here.
 4. To take a block back: first the line leaves `main`, then `blocked/lift` with the number. While it still stands on `main`, the script refuses.
 
-[Read the scripts](https://github.com/pavedroads/clusters/blob/main/blocked/README.md) first.
+[Read the scripts](https://github.com/pavedroads/platform-clusters/blob/main/blocked/README.md) first.
 
 ## Not there yet
 
