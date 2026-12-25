@@ -30,7 +30,7 @@ Names that end in `.dev` never open without a certificate. So there is no way ar
 When its certificate has ended, no new copy of an app starts. What runs goes on.
 
 1. In the machine `clusters`, folder `/srv/secrets/store`: take away `tls.crt` and `tls.key`.
-2. In `/srv/clusters`: `up signed_store`. It makes a new certificate from the same maker, and starts the store again. [Read it](https://github.com/pavedroads/clusters/blob/main/steps/signed_store.sh).
+2. In `/srv/clusters`: `up signed_store`. It makes a new certificate from the same maker, and starts the store again. [Read it](https://github.com/pavedroads/platform-clusters/blob/main/steps/signed_store.sh).
 3. `rules/up look`. It says whether everything that runs would start again.
 
 **Its maker has to be new too?** Then take away `ca.crt`, `ca.key` and the container `filler` as well in step 1. After step 2 comes `rules/up kyverno`. The approval machine gets the new `ca.crt` with [`approval/up store`](keys.md#files-on-the-machine-clusters).

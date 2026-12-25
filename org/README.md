@@ -23,7 +23,7 @@ Go to [The first five minutes](first-five-minutes.md).
 | let somebody in or out | [People](people.md) |
 | know what costs money | [Costs](costs.md) |
 | know what ends next | [The calendar](calendar.md) |
-| give our agents a real model instead of the stand-in | [When there is a key for a model](https://github.com/pavedroads/clusters/blob/main/agents/when-there-is-a-key.md) |
+| give our agents a real model instead of the stand-in | [When there is a key for a model](https://github.com/pavedroads/platform-clusters/blob/main/agents/when-there-is-a-key.md) |
 
 How a team uses the platform stands in [the handbook](https://pavedroads.github.io/handbook/). Once our domain is switched on, GitHub leads from there to `pavedroads.dev` by itself.
 
@@ -41,5 +41,5 @@ How a team uses the platform stands in [the handbook](https://pavedroads.github.
 | the computer | carries everything. Which one it is, and where, stands in the owner's private note |
 | `clusters` | the virtual machine with the three clusters `platform`, `nonprod` and `production` |
 | `approval` | the virtual machine that signs what may start in production |
-| `machine` | a script on the computer, in `~/pavedroads/machine`. It is an older copy of `machine/machine` in the repository [clusters](https://github.com/pavedroads/clusters/blob/main/machine/machine) |
+| `machine` | a script on the computer, in `~/pavedroads/machine`. It is an older copy of `machine/machine` in the repository [platform-clusters](https://github.com/pavedroads/platform-clusters/blob/main/machine/machine) |
 | `up`, `down`, `check`, `power` | scripts inside `clusters`, in `/srv/clusters`. That folder is a clone of the same repository, made with Git: [how a change gets in](machine.md#how-a-change-gets-in) |

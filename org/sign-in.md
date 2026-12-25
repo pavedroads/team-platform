@@ -2,7 +2,7 @@
 
 People sign in with their GitHub account. Our own sign-in, Keycloak, runs in the cluster `platform`, namespace `sign-in`. The program `people` beside it reads [org](https://github.com/pavedroads/org) every 30 seconds and lets in who stands there.
 
-Its files are in [`sign-in/`](https://github.com/pavedroads/clusters/tree/main/sign-in) of `clusters`.
+Its files are in [`sign-in/`](https://github.com/pavedroads/platform-clusters/tree/main/sign-in) of `platform-clusters`.
 
 ## Nobody can sign in
 
@@ -76,7 +76,7 @@ It has new keys. Pave has to know their public halves, or it does not believe th
 
 ## 8. Where our address stands
 
-`ADDRESS` in [settings.env](https://github.com/pavedroads/clusters/blob/main/settings.env) is the one place. Keycloak and OpenRiti's charts can't read it, so their files carry it too, and a test compares them. Change all of them in one pull request, then [bring it in](machine.md#how-a-change-gets-in) with a whole `up` and `sign-in/up settings`. Nobody has tried a move yet. Afterwards all passkeys have to be made again. More: [An address of its own](domain.md#an-address-of-its-own-for-the-demo).
+`ADDRESS` in [settings.env](https://github.com/pavedroads/platform-clusters/blob/main/settings.env) is the one place. Keycloak and OpenRiti's charts can't read it, so their files carry it too, and a test compares them. Change all of them in one pull request, then [bring it in](machine.md#how-a-change-gets-in) with a whole `up` and `sign-in/up settings`. Nobody has tried a move yet. Afterwards all passkeys have to be made again. More: [An address of its own](domain.md#an-address-of-its-own-for-the-demo).
 
 ## 9. Before each update of Keycloak, and twice a year
 

@@ -61,7 +61,7 @@ On GitHub their names begin with `pavedroads-`.
 | `pave-approval` | write checks and issues. Read code, pull requests and proofs | a key. It lies in the key service of the approval machine |
 | `org-admin` | write members, repositories, pages and boards | no key. Trusts `people.yml` on `main` of `org`, started by a push, by the clock or by Pave |
 | `org-settings` | write the settings of the organisation and of repositories. See which personal tokens are let in | no key. Trusts `settings.yml` on `main` of `org`, started by a push, by the clock or by Pave |
-| `porthos` | read code, write issues and proofs, in `porthos` and `porthos-results` only | no key. Trusts `look.yml` on `main` of `porthos`, started by the clock or by Pave. People also sign in through this App |
+| `porthos` | read code, write issues and proofs, in `security-porthos` and `security-porthos-results` only | no key. Trusts `look.yml` on `main` of `security-porthos`, started by the clock or by Pave. People also sign in through this App |
 
 Never give an App one more right to make an error go away. A new right is a change in `settings/apps.yaml`, and Security agrees to it.
 
@@ -78,7 +78,7 @@ Only an owner can do this. GitHub does not let anybody delete the last key of an
 1. The page of the App, Credentials, Key pairs, "New key". A file is downloaded.
 2. If somebody may know the old key, delete it on the same page **now**. From then on it opens nothing, and the App stands still until step 4 is done.
 3. The key service takes a key for each App once, and never a second time. So the service has to be made again from nothing: see [Keys](keys.md#make-a-key-service-again).
-4. Bring the file in with `up pave_key` in [clusters](https://github.com/pavedroads/clusters), or with `key-service/up app` in the folder `approval` of [guardrails](https://github.com/pavedroads/guardrails). Hand the file over by standard input, as the script says.
+4. Bring the file in with `up pave_key` in [platform-clusters](https://github.com/pavedroads/platform-clusters), or with `key-service/up app` in the folder `approval` of [security-guardrails](https://github.com/pavedroads/security-guardrails). Hand the file over by standard input, as the script says.
 5. Delete the file. Then delete the old key on GitHub.
 
 For the three Apps without a key: do step 1, delete the older key, and delete the file without using it. Then nobody has a key for this App.
@@ -97,7 +97,7 @@ On 25 December 2026:
 
 - The hourly check of [settings](https://github.com/pavedroads/org/actions/workflows/settings.yml) ends well. The one of [people](https://github.com/pavedroads/org/actions/workflows/people.yml) ends red until an owner has done by hand what its last lines name.
 - The check on people only adds. An owner takes somebody out by hand.
-- The rules on `main` stand in every public repository of ours. The check `approval` is needed for a merge in the five apps, in each new app and in `deployments`. In the others it shows and waits, and GitHub merges without it: a yes there needs a real person with a passkey, and nobody has one.
-- The rule for versions is missing in our seven tools: `agents`, `clusters`, `golden-paths`, `guardrails`, `pave`, `porthos` and `workflows`. Each gets it after its first version.
+- The rules on `main` stand in every public repository of ours. The check `approval` is needed for a merge in the five apps, in each new app and in `platform-deployments`. In the others it shows and waits, and GitHub merges without it: a yes there needs a real person with a passkey, and nobody has one.
+- The rule for versions is missing in our seven tools: `platform-agents`, `platform-clusters`, `platform-golden-paths`, `platform-pave`, `platform-workflows`, `security-guardrails` and `security-porthos`. Each gets it after its first version.
 - The first keys of the three Apps without a key are not thrown away.
 - Nobody has renewed the key of an App in this way yet.

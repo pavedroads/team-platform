@@ -40,7 +40,7 @@ Something is broken right now? First [The first five minutes](first-five-minutes
 
 - GitHub says it itself: with one owner who can't be reached, the projects of an organisation [can become inaccessible](https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/maintaining-ownership-continuity-for-your-organization). Ask GitHub's support, and do not wait for the answer.
 - The 13 repositories of the platform that are public have the licence MIT. Copy them into a new organisation. It needs five Apps of its own, and its own name in the files where ours stands today.
-- The clusters come up from nothing in about an hour, on a Linux computer with Docker and `/dev/kvm`. New keys are made on the way. [How](https://github.com/pavedroads/clusters#try-it).
+- The clusters come up from nothing in about an hour, on a Linux computer with Docker and `/dev/kvm`. New keys are made on the way. [How](https://github.com/pavedroads/platform-clusters#try-it).
 - What is really gone: the data of the demo, all yeses and passkeys, and the name `pavedroads.dev` after its last day.
 
 ## What the owner's private note has to hold

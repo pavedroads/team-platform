@@ -59,7 +59,7 @@ Somebody who needs only the pages gets a key that opens this door and nothing el
 
 ## How a change gets in
 
-A merged pull request in [clusters](https://github.com/pavedroads/clusters) changes nothing here by itself. Inside the machine `clusters` the folder `/srv/clusters` is a clone of that repository. Each time, in that folder:
+A merged pull request in [platform-clusters](https://github.com/pavedroads/platform-clusters) changes nothing here by itself. Inside the machine `clusters` the folder `/srv/clusters` is a clone of that repository. Each time, in that folder:
 
 1. Bring it up to `main` with Git.
 2. The step that the page names, such as `up programs`.
@@ -97,7 +97,7 @@ With 0 copies a program stands still, with 1 it runs. To start one again: 0, the
 Afterwards:
 
 1. An owner makes [a new key for the App `pave`](github.md#an-app-needs-a-new-key). So do not begin without an owner.
-2. `up letters`. If it prints a public half, that goes into `letterbox/keys/` of [clusters](https://github.com/pavedroads/clusters) by a pull request, and into a new version of the command `pave`.
+2. `up letters`. If it prints a public half, that goes into `letterbox/keys/` of [platform-clusters](https://github.com/pavedroads/platform-clusters) by a pull request, and into a new version of the command `pave`.
 3. `copies/back`, and then one line for each database of an app that says `NEW`.
 4. Every team sets its secrets again. The passkeys for a yes stay: they lie on `approval`.
 
@@ -127,11 +127,11 @@ Databases and files of apps are copied into a box of their own. For seven days n
 | What | How it gets a new version |
 |---|---|
 | the systems in both machines | security updates come in every day by themselves. `machine up` says when a restart is needed. [A person does it](#before-you-restart-the-computer) |
-| QEMU, its network library and the base image that carries them | a pull request for `machine/Dockerfile` in [clusters](https://github.com/pavedroads/clusters). Fetch the repository onto the computer, then `machine up` with the script in it. Look once a month |
+| QEMU, its network library and the base image that carries them | a pull request for `machine/Dockerfile` in [platform-clusters](https://github.com/pavedroads/platform-clusters). Fetch the repository onto the computer, then `machine up` with the script in it. Look once a month |
 | the first system of a new machine | a pull request for `machine/machine`. It counts only when a disk is made |
-| OpenRiti and everything else in the clusters | a pull request in [clusters](https://github.com/pavedroads/clusters). Read the maker's list of changes first. Take a picture of the disk, then [bring it in](#how-a-change-gets-in) |
+| OpenRiti and everything else in the clusters | a pull request in [platform-clusters](https://github.com/pavedroads/platform-clusters). Read the maker's list of changes first. Take a picture of the disk, then [bring it in](#how-a-change-gets-in) |
 | Kubernetes itself | a pull request for the files in `k3d/` and for `NODE_IMAGE` in `lib.sh`. `up` leaves a cluster alone that is there, so the new version comes only when you [build the clusters again](#build-the-clusters-again) |
-| the bases of our apps, and the images that we copy, such as Node, Java, PostgreSQL, `barman-cloud` | a pull request for the card in [images](https://github.com/pavedroads/images): [how](https://github.com/pavedroads/images/blob/main/add-an-image.md) |
+| the bases of our apps, and the images that we copy, such as Node, Java, PostgreSQL, `barman-cloud` | a pull request for the card in [platform-images](https://github.com/pavedroads/platform-images): [how](https://github.com/pavedroads/platform-images/blob/main/add-an-image.md) |
 
 What is out of its maker's care stands in [the calendar](calendar.md).
 
@@ -154,6 +154,6 @@ On 25 December 2026:
 - The whole computer was never restarted with all of this on it. What was tried: `machine down` and `machine up` for everything, and `machine restart` for each machine alone. After the first restart the second node of production was too full: everything from the first one had moved there while production switched off, and three programs of the figures started again and again. We moved twelve programs back by hand. Now both nodes take nothing new while they switch off. Since then all came back by itself, four times.
 - No clone of the repository lies on the computer, and nobody has started the machines from one. The first `machine up` from there makes their containers new, so both machines restart once.
 - Kubernetes was never moved to a newer version here.
-- The three clusters may take 1,536 MiB more memory together than the machine has. That holds only as long as not all of them are full at once. The line `shared` in [`sizes.list`](https://github.com/pavedroads/clusters/blob/main/sizes.list) says so, and `measure` shows what is in use. More room means a larger machine, or fewer versions of the apps side by side.
+- The three clusters may take 1,536 MiB more memory together than the machine has. That holds only as long as not all of them are full at once. The line `shared` in [`sizes.list`](https://github.com/pavedroads/platform-clusters/blob/main/sizes.list) says so, and `measure` shows what is in use. More room means a larger machine, or fewer versions of the apps side by side.
 - No copy of data leaves the computer.
 - `down` and `up` with everything on it: only a single database was lost and brought back on purpose, never all of them at once.

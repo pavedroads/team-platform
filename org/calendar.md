@@ -44,7 +44,7 @@ cert-manager 1.19 and External Secrets 2.0 get no mends any more. We run them be
 ## What is not in this file
 
 - A partner, an exception and a guest have a last day in their own file.
-- Each image of ours has a month in its own card, in [images](https://github.com/pavedroads/images). Pave acts 90 days before.
+- Each image of ours has a month in its own card, in [platform-images](https://github.com/pavedroads/platform-images). Pave acts 90 days before.
 
 ## Add a line
 

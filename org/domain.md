@@ -66,7 +66,7 @@ You are done when `https://pavedroads.dev` and `https://www.pavedroads.dev` both
 
 Today the demo answers at `pavedroads.localhost:7080`, and only through [the door](machine.md#the-door). Whoever wants a real address needs three things: a private network between the laptops and the computer, a certificate, and a yes from Security.
 
-- The address stands as `ADDRESS` in [settings.env](https://github.com/pavedroads/clusters/blob/main/settings.env). Some files can't read it and carry it themselves. A test compares them, so change them all in one pull request. Then [bring it in](machine.md#how-a-change-gets-in).
+- The address stands as `ADDRESS` in [settings.env](https://github.com/pavedroads/platform-clusters/blob/main/settings.env). Some files can't read it and carry it themselves. A test compares them, so change them all in one pull request. Then [bring it in](machine.md#how-a-change-gets-in).
 - Afterwards everybody has to make new passkeys. A passkey belongs to its address.
 
 ## Not there yet
