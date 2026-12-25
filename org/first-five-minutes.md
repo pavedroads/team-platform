@@ -91,7 +91,7 @@ Do not wait until you are sure. Go to [the first move for each key](keys.md#a-ke
 | Block one image: one person of Security, on [the page for a bad hour](http://approve.pavedroads.localhost:7080/hurry/block). The clusters hear of it from `main` of [`blocked.yaml`](https://github.com/pavedroads/guardrails/blob/main/blocked.yaml), within five minutes. So the line has to stand there too: two people bring it in, one of them from Security | every new start of that image | a copy that runs already |
 | Suspend the App `pave` on GitHub (an owner, in the settings of the organisation) | everything that Pave does on GitHub | production |
 | `machine compose stop approval` | every new version in production, every alarm | production |
-| Set Keycloak to [0 copies](machine.md#talk-to-a-cluster) | every sign-in, within ten minutes | production |
+| Set Keycloak to [0 copies](machine.md#talk-to-a-cluster) | every sign-in, within five minutes | production |
 | `power off` inside `clusters` | all three clusters, also production | the approval machine |
 | `machine down` on the computer | everything | the data stays |
 
