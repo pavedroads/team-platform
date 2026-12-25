@@ -55,7 +55,7 @@ Nobody is administrator of Keycloak. That is on purpose. The way back needs two 
 
 [In a hurry](people.md#in-a-hurry) says how one person goes.
 
-If the sign-in itself may be in wrong hands, set Keycloak to [0 copies](machine.md#talk-to-a-cluster). Within ten minutes nobody has a pass any more. Production goes on.
+If the sign-in itself may be in wrong hands, set Keycloak to [0 copies](machine.md#talk-to-a-cluster). Within five minutes nobody has a pass any more. Production goes on.
 
 ## 5. A new seed
 

@@ -8,14 +8,14 @@ How a team asks for this with Pave stands in the handbook: [Somebody joins, move
 
 Somebody has to go **now**. One person from Security does it alone:
 
-1. On [the page for a bad hour](http://approve.pavedroads.localhost:7080/hurry/out). It says when their sign-in has closed. A pass that they still hold ends by itself within ten minutes.
+1. On [the page for a bad hour](http://approve.pavedroads.localhost:7080/hurry/out). It says when their sign-in has closed. A pass that they still hold ends by itself within five minutes.
 2. That page is down, or it says that the sign-in does not answer? Somebody from Platform does it inside `clusters`, with the name and with their own:
 
     ```console
     $ /srv/tools/kubectl --context k3d-platform -n sign-in exec deploy/people -- /nodejs/bin/node /app/main.ts out owen-price amara-mensah
     ```
 
-    It answers `owen-price was put out by amara-mensah`. An error that says "does not answer" means that Keycloak itself is silent: set it to [0 copies](machine.md#talk-to-a-cluster). Then nobody signs in any more, and every pass ends within ten minutes.
+    It answers `owen-price was put out by amara-mensah`. An error that says "does not answer" means that Keycloak itself is silent: set it to [0 copies](machine.md#talk-to-a-cluster). Then nobody signs in any more, and every pass ends within five minutes.
 3. On GitHub, an owner removes them from the organisation (People).
 4. After the page, Pave takes their line and their number out of `org` by itself. **After the way by hand, do it on the same day**, or the check invites them again.
 5. Did they have a [strong account](#a-strong-account), or a key for the door? Close those too.
