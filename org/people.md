@@ -98,3 +98,4 @@ On 25 December 2026:
 - Every door has one person, the owner. So nobody hears when a strong account is used.
 - The hourly check on people only adds. An owner puts somebody out by hand. [Its last run](https://github.com/pavedroads/org/actions/workflows/people.yml) is red until that is done, and its last lines say what is missing.
 - Nobody has gone through "Somebody comes" to the end.
+- Who reads which app on the pages of OpenRiti stands in a file of its own, written by hand: [`openriti-rights.yaml`](https://github.com/pavedroads/clusters/blob/main/sign-in/openriti-rights.yaml) in `clusters`. People follow `teams/` there by themselves. A new team or a new app does not: Platform adds its lines.

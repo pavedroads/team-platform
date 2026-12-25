@@ -19,7 +19,7 @@ Do not wait until you are sure. The first move takes one person.
 | the owner's own SSH key | the same, and lock a new [copy](#the-copy-of-the-key-that-opens-the-approval-machine) with `age` for a new key | destroy the old copies |
 | the file `key` of the script `machine` | [change it](#files-on-the-computer) | look at who came in |
 | the whole computer, or its disk | suspend the Apps `pave` and `pave-approval` on GitHub | everything on it counts as known: renew all of this page |
-| the key `permit` | Security, in [`/srv/clusters`](machine.md): take away `rules/trust/permit.pub`, then `rules/up rules`. No new copy of an app starts in production any more. What runs goes on. The letterbox of production trusts this key too: [0 copies](machine.md#talk-to-a-cluster), and take away its ConfigMap `permit-key` | the same in a pull request, or the next `machine bring` brings the old half back. Then [make the key service again](#make-a-key-service-again) |
+| the key `permit` | Security, in [`/srv/clusters`](machine.md): take away `rules/trust/permit.pub`, then `rules/up rules`. No new copy of an app starts in production any more. What runs goes on. The letterbox of production trusts this key too: [0 copies](machine.md#talk-to-a-cluster), and take away its ConfigMap `permit-key` | the same in a pull request, or the old half is back as soon as somebody brings `/srv/clusters` up to `main`. Then [make the key service again](#make-a-key-service-again) |
 
 ## The four key services
 
@@ -88,13 +88,19 @@ All in `/srv/secrets`. Only the user `demo` reads them. To renew one: take the f
 | `store/approval.password` | adds permits to the signed store | `up images signed_store`. Then `approval/up store` on the approval machine, from [guardrails](https://github.com/pavedroads/guardrails/blob/main/approval/up). It takes by standard input the password, a new line, and `store/ca.crt` |
 | `store/ca.key`, `store/tls.key` | the certificate of that store | [Certificates](certificates.md#our-store-of-signed-images) |
 | `openbao-CLUSTER.key` | the key service of a cluster | never alone, see above |
+| `pave/news.pem` | what [org](https://github.com/pavedroads/org) locks for Pave: who was in a team without a line, and each night a copy of the boards | `up programs`. It prints a new public half: that goes into `settings/pave.pub` of `org` |
+| `agents/model-headers` | what the maker of a language model wants with each call of our agents, its key too. Empty today: a stand-in answers | `agents/up key`. [All steps](https://github.com/pavedroads/clusters/blob/main/agents/when-there-is-a-key.md) |
 | `files/` | the box with files and copies of data. `admin` reads all of it, each `copies-` account only adds | take the whole folder and the container `files` away, then `up files`. The new `copies-` values also go on the shelf `platform/copies`, with `put-secret` |
-| `opensearch-admin` | every line that a program wrote | no way is worked out yet |
+| `opensearch-admin`, `internal_users.yml` | every line that a program wrote. The second file is made from the first | no way is worked out yet |
+| `signals/` | brings figures and traces of `nonprod` and `production` to `platform`, reads none | take the whole folder away, then `up door collect`. Then `check`: figures have to come from all three clusters |
+| `staff-door/` | signs the cookie of our own people at the pages that an app has for them | `up programs`. Everybody signs in there once more |
 | `lines-nonprod`, `lines-production` | may write lines, reads none | take the Secret `opensearch-admin-credentials` away in that cluster, then `up collect`. Then start the DaemonSet `fluent-bit` again, in `openriti-observability-plane` there: it reads the password only when it starts. `check` twice: the number of lines has to grow |
 | `sign-in/seed` | the passwords of all invented people | [A new seed](sign-in.md#5-a-new-seed) |
 | `sign-in/github-client-secret` | our sign-in may ask GitHub who somebody is | [The App that people sign in with](sign-in.md#1-the-app-that-people-sign-in-with) |
 | `portal/` | the portal and the sign-in know each other | `sign-in/up`, then `sign-in/up settings` |
 | `letters/` | opens a secret that a team sent for an app | `up letters`. It prints a new public half: that goes into `letterbox/keys/` of [clusters](https://github.com/pavedroads/clusters), and into a new version of the command `pave`. Then [start the letterbox again](machine.md#talk-to-a-cluster) |
+
+Choose a quiet hour for `up collect`: it can start the network inside `nonprod` and `production` anew.
 
 ## Files on the machine `approval`
 

@@ -8,7 +8,7 @@ Something is broken right now? First [The first five minutes](first-five-minutes
 
 | What | Who |
 |---|---|
-| Go back a version, stop an app | one person who is on call |
+| Go back a version, stop an app | anybody from its team, or the first person who is on call |
 | Let somebody into a team, or out of it | an approver of the team, and Security |
 | Put somebody out at once | one person from Security |
 | Block an image, close a partner | one person from Security |
@@ -49,7 +49,6 @@ It lies in a place that is not on the computer and not on GitHub. Two people kno
 
 - Which computer it is, where it stands, how to switch it on, and who can walk to it.
 - How to come in through SSH, and where that key lies.
-- Where the clone of [clusters](https://github.com/pavedroads/clusters) lies on that computer.
 - The way into the GitHub account of the owner when its second factor is gone: the recovery codes.
 - The way into the account at the registrar, and how it is paid.
 - Where the two copies of the approval machine's key lie, the SSH key that opens them, and that the program `age` does it: [three steps](keys.md#the-copy-of-the-key-that-opens-the-approval-machine).

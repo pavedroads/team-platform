@@ -12,22 +12,22 @@ One computer carries two virtual machines. `clusters` holds the three clusters. 
 
 ## After a restart of the computer
 
-Everything starts by itself. Wait five minutes, then go through "Is it well?" above.
+Everything starts by itself: both machines, then the three clusters. Wait five minutes, then go through "Is it well?" above.
 
 - Fewer than seven are up: `machine up`.
-- All are up, but no page opens: `power on` inside `clusters`. The clusters are up, but the names inside them are broken until this has run. **It first stops all three clusters, production too, for some minutes.**
-- `power install`, once, does both by itself from then on: `power off` before the machine stops, `power on` after it has started.
+- All are up, but no page opens: `power on` inside `clusters`. The clusters are up, but the names inside them are broken until this has run. **It first stops all three clusters, production too, for some minutes.** The machine does this by itself after each start, so you need it only when that did not work.
 
 ## Before you restart the computer
 
 The computer gives Docker 90 seconds to stop, and the clusters may need 125. So stop them first, or the databases lose their power in the middle of a write.
 
-1. `power off` inside `clusters`. Not needed any more once `power install` has run.
-2. `machine down`.
-3. Restart the computer.
-4. `machine up`, then `power on` inside `clusters`, then "Is it well?".
+1. `machine down`. The machine stops its clusters first, and `machine down` waits for that.
+2. Restart the computer.
+3. `machine up`. Five minutes later "Is it well?".
 
-Only `clusters` has to restart? `power off`, `machine restart clusters`, `power on`. Only `approval`? `machine restart approval`.
+Only one machine has to restart? `machine restart clusters` or `machine restart approval`.
+
+The machine stops and starts its clusters by itself because `power install` has run there. `up` runs it again when you [build the clusters again](#build-the-clusters-again).
 
 ## The door
 
@@ -54,14 +54,17 @@ Somebody who needs only the pages gets a key that opens this door and nothing el
 
 ## How a change gets in
 
-A merged pull request changes nothing here by itself: `/srv/clusters` is a copy without Git. Each time:
+A merged pull request in [clusters](https://github.com/pavedroads/clusters) changes nothing here by itself. Inside the machine `clusters` the folder `/srv/clusters` is a clone of that repository. Each time, in that folder:
 
-1. On the computer, bring the clone of [clusters](https://github.com/pavedroads/clusters) up to `main`.
-2. `machine bring`, with the script in that clone. It copies the clone to `/srv/clusters`.
-3. Inside `clusters`, in `/srv/clusters`: the step that the page names, such as `up programs`.
-4. `check`.
+1. Bring it up to `main` with Git.
+2. The step that the page names, such as `up programs`.
+3. `check`.
 
-Without step 2 the script runs with the old files and says that all is well. The older copy of the script, in `~/pavedroads/machine`, does not know `bring`.
+Without step 1 the script runs with the old files and says that all is well.
+
+**Never use the word `bring` on this computer.** `bring` copies the folder above the script into the machine. The script here is an older copy, and the folder above it is `~/pavedroads`, with the keys and the disks. The one in the repository refuses that, the older copy does not.
+
+A change in the folder `machine/` is for the computer itself. No clone lies there: fetch the repository with Git first, then use the script in it.
 
 ## Talk to a cluster
 
@@ -121,7 +124,7 @@ Databases and files of apps are copied into a box of their own. For seven days n
 | What | How it gets a new version |
 |---|---|
 | the systems in both machines | security updates come in every day by themselves. `machine up` says when a restart is needed. [A person does it](#before-you-restart-the-computer) |
-| QEMU, its network library and the base image that carries them | a pull request for `machine/Dockerfile` in [clusters](https://github.com/pavedroads/clusters). Bring the clone up to `main`, then `machine up`. Look once a month |
+| QEMU, its network library and the base image that carries them | a pull request for `machine/Dockerfile` in [clusters](https://github.com/pavedroads/clusters). Fetch the repository onto the computer, then `machine up` with the script in it. Look once a month |
 | the first system of a new machine | a pull request for `machine/machine`. It counts only when a disk is made |
 | OpenRiti and everything else in the clusters | a pull request in [clusters](https://github.com/pavedroads/clusters). Read the maker's list of changes first. Take a picture of the disk, then [bring it in](#how-a-change-gets-in) |
 | Kubernetes itself | a pull request for the files in `k3d/` and for `NODE_IMAGE` in `lib.sh`. `up` leaves a cluster alone that is there, so the new version comes only when you [build the clusters again](#build-the-clusters-again) |
@@ -145,10 +148,8 @@ What is out of its maker's care stands in [the calendar](calendar.md).
 
 On 25 December 2026:
 
-- The whole computer was never restarted with all of this on it.
-- `power install` has not run.
-- The clone has no fixed place on the computer yet. The files came to `/srv/clusters` in another way until now.
-- Nobody has started the machines from a clone. The first `machine up` from there makes their containers new, so both machines restart once.
+- The whole computer was never restarted with all of this on it. So nobody has seen yet how the clusters stop and start with it.
+- No clone of the repository lies on the computer, and nobody has started the machines from one. The first `machine up` from there makes their containers new, so both machines restart once.
 - Kubernetes was never moved to a newer version here.
 - No copy of data leaves the computer.
 - `down` and `up` with everything on it: only a single database was lost and brought back on purpose, never all of them at once.

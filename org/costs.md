@@ -21,7 +21,7 @@ Today the organisation pays for one thing: the domain. The computer and its powe
 | GitHub Team | when a private repository needs rules, or the rules have to stand for all repositories at once | $4 for each person and month |
 | GitHub Enterprise Cloud | when a private repository needs signed proofs | $21 for each person and month |
 | the search for leaked keys in private repositories | on top of Team | look at GitHub's page of prices |
-| a key for a language model | when our agents are to work for real. Today a stand-in answers | by use. Set a limit first |
+| a key for a language model | when our agents are to work for real. Today a stand-in answers | by use. An agent stops at £2 a task. Its tests before the first real work are 226 tasks, so £452 at most. Set a limit at the maker first |
 | telephone and SMS for alarms | when an issue on GitHub does not wake anybody up | by use |
 | a key service outside the computer | when somebody else's money or data depends on us | by use |
 | a second computer | when one is not enough for "always there" | once |
@@ -40,4 +40,4 @@ GitHub, settings of the organisation, Billing: what was used, and is the budget 
 
 ## Not there yet
 
-On 25 December 2026 nobody has confirmed that this budget is set.
+On 25 December 2026 each budget of the organisation is 0 and stops all use beyond it. No program looks at that: a person does, twice a year.
