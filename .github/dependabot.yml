@@ -1,0 +1,8 @@
+# A copy of the blocks in org/settings/dependabot.yml that fit this repository. Pave makes it, so change it there.
+
+version: 2
+updates:
+  - package-ecosystem: github-actions # our pipeline
+    directory: /
+    schedule: {interval: weekly}
+    cooldown: {default-days: 7, exclude: ["pavedroads/*"]}
