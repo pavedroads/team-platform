@@ -91,15 +91,8 @@ machine-base:
   who: platform
   page: machine.md
   source: https://hub.docker.com/_/debian
-try-a-copy:
-  what: Bring one copy of data back into an empty place and look at it. By hand, until a program does it each month
-  day: 2027-01-25
-  every: 1 month
-  who: platform
-  page: machine.md
-  source: our own choice
 github-by-hand:
-  what: Look at the eight buttons that no program can read, and download GitHub's log. GitHub keeps it for 180 days
+  what: Look at the ten buttons that no program can read, and download GitHub's log. GitHub keeps it for 180 days
   day: 2027-01-25
   every: 1 month
   who: security
@@ -159,6 +152,12 @@ system-images:
   who: platform
   page: machine.md
   source: https://cloud.debian.org/images/cloud/trixie/
+agent-upkeep:
+  what: The last day of the agent upkeep. After it the agent starts nothing. Write a new day on its card, or let it stop
+  day: 2027-03-31
+  who: platform
+  page: https://github.com/pavedroads/agents/blob/main/upkeep/agent.yaml
+  source: its card in agents
 cloudnative-pg:
   what: CloudNativePG 1.31 gets no more mends from about June 2027 on
   day: 2027-06-01

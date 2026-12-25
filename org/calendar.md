@@ -14,6 +14,8 @@ Every morning at eight Pave reads `calendar.yaml` from `main` and opens a card f
 
 The same line with the same day never gives a second card. A new day gives a new one.
 
+**A card calls nobody.** GitHub tells you of it only when you watch the repository: press "Watch" once in [team-platform](https://github.com/pavedroads/team-platform), and once in [org](https://github.com/pavedroads/org).
+
 ## Something is due
 
 1. Open the page that its line names.

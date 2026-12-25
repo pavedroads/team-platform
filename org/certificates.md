@@ -1,15 +1,15 @@
 # Certificates
 
-Most of them renew themselves. Two need a person: restart the clusters once between 28 August and 24 December 2027, and renew the one of our store before 28 March 2029.
+Most of them renew themselves. Two need a person: restart the clusters once between 28 August and 24 December 2027, and renew the one of our store by 28 March 2029.
 
 | Certificate for | Ends | Who renews it |
 |---|---|---|
 | `https://pavedroads.dev` | after 90 days at most | GitHub, by itself, from Let's Encrypt |
 | the machines of the three clusters | 25 December 2027 | Kubernetes itself, **at a restart** in the last 120 days |
-| our store of signed images | 28 March 2029 | a person, see below |
+| our store of signed images | 29 March 2029, at two in the morning | a person, see below |
 | the maker of that certificate (our own) | 22 December 2036 | a person, see below |
-| the link between the clusters | about December 2036 | a person, see below |
-| the makers of the clusters' own certificates | about December 2036 | nobody: make the clusters again before that |
+| the link between the clusters | 22 December 2036 | a person, see below |
+| the makers of the clusters' own certificates | 22 December 2036 | nobody: make the clusters again before that |
 | everything else inside the clusters | weeks | cert-manager, by itself |
 
 The pages of the demo are plain HTTP at `pavedroads.localhost`. They have no certificate and need none: nothing leaves your computer except through SSH.
@@ -41,4 +41,4 @@ The cluster `platform` keeps the public half of this certificate. A new certific
 
 ## Not there yet
 
-On 25 December 2026 nobody has renewed one of these by hand. The days of the clusters and of the store are worked out from the day they were made. The certificate itself is right, not this page.
+On 25 December 2026 nobody has renewed one of these by hand. The days above were read from the certificates themselves on that day. After a renewal they are different.

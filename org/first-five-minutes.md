@@ -21,7 +21,7 @@ A link to `pavedroads.dev` does not open? Take the same path behind `https://pav
 
 1. Are you connected? The pages open only through SSH: [the door](machine.md#the-door).
 2. On the computer, `machine status`. Seven lines have to say "Up". If not: `machine up`, then wait five minutes.
-3. Seven are up, and the computer or the machine was restarted: `power on` inside `clusters`. **It first stops all three clusters, production too, for some minutes.** Without a restart do not begin with it.
+3. Seven are up, and the computer or the machine was restarted? Its clusters start by themselves within five minutes. If they did not: `power on` inside `clusters`. **It first stops all three clusters, production too, for some minutes.** Without a restart do not begin with it.
 4. In all other cases: `machine check` on the computer, then `check` inside `clusters`. The first bad line names the part.
 
 The data lies on the disks and stays there.
@@ -39,7 +39,7 @@ While this lasts nobody can say yes either. Production goes on.
 
 1. Look at [GitHub's own status](https://www.githubstatus.com). Without GitHub no new version goes out: wait.
 2. `check` inside `clusters`. Then [start Pave's programs again](machine.md#talk-to-a-cluster): in `pave` and, for the one that brings versions to the clusters, in `flux-system`.
-3. An app has to go back now, or to stop: open `http://by-hand.production.pavedroads.localhost:7080` and touch your emergency key. [How it goes](https://pavedroads.github.io/handbook/do/go-back-by-hand/). **On 25 December 2026 no real person has such a key yet.** Without one, wait for Pave. It harms customers, and you can't wait? Then two things are left. Nobody has tried the first: [block its image](#a-stranger-is-inside), and take its pods in production away, so that no new one starts. The last one is `power off` inside `clusters`: it stops all of production.
+3. An app has to go back now, or to stop: open `http://by-hand.production.pavedroads.localhost:7080` and touch your emergency key. [How it goes](https://pavedroads.github.io/handbook/do/go-back-by-hand/). **On 25 December 2026 no real person has such a key yet.** Without one, wait for Pave. It harms customers, and you can't wait? Then two things are left. The first: [block its image](#a-stranger-is-inside), and take its pods in production away, so that no new one starts. Nobody has tried that with a real app. The last one is `power off` inside `clusters`: it stops all of production.
 4. A new version has to go out now: **not there yet either.** It waits for Pave.
 
 The page for a yes still works. Everything that waited goes on when Pave is back.
@@ -50,7 +50,7 @@ The page for a yes still works. Everything that waited goes on when Pave is back
 2. Open `http://approve.pavedroads.localhost:7080`. If it does not open, read the console: `machine compose logs approval`. "Waiting for the key" means: `machine key take`, and [the copy of its key](keys.md#the-copy-of-the-key-that-opens-the-approval-machine).
 3. The page opens, but the check `approval` on GitHub stays open: see [An App of ours does not work](github.md#an-app-of-ours-does-not-work).
 
-**While the approval machine is down, no alarm rings.** Somebody has to look at the figures in the portal every hour.
+**While the approval machine is down, one alarm rings and no other:** [Nobody looks from outside](https://pavedroads.github.io/handbook/alarms/nobody-looks/), after an hour and a half at the latest. A small program on GitHub opens it, and Pave starts that program each hour. So somebody has to look at the figures in the portal every hour.
 
 Never switch off a rule on GitHub to get a change through. That is what a stranger would ask you to do.
 
@@ -88,7 +88,7 @@ Do not wait until you are sure. Go to [the first move for each key](keys.md#a-ke
 | Switch | What it stops | What goes on |
 |---|---|---|
 | [Stop one app](https://pavedroads.github.io/handbook/do/stop-something/) | that app | everything else |
-| Block one image: one person of Security, on [the page for a bad hour](http://approve.pavedroads.localhost:7080/hurry/block). The clusters hear of it from `main` of [`blocked.yaml`](https://github.com/pavedroads/guardrails/blob/main/blocked.yaml), within five minutes. So the line has to stand there too: two people bring it in, one of them from Security | every new start of that image | a copy that runs already |
+| Block one image: one person of Security, on [the page for a bad hour](http://approve.pavedroads.localhost:7080/hurry/block). The clusters hear of it from `main` of [`blocked.yaml`](https://github.com/pavedroads/guardrails/blob/main/blocked.yaml), within five minutes. Pave or GitHub is down? See [below](#block-an-image-by-hand) | every new start of that image | a copy that runs already |
 | Suspend the App `pave` on GitHub (an owner, in the settings of the organisation) | everything that Pave does on GitHub | production |
 | `machine compose stop approval` | every new version in production, every alarm | production |
 | Set Keycloak to [0 copies](machine.md#talk-to-a-cluster) | every sign-in, within five minutes | production |
@@ -99,6 +99,17 @@ Do not wait until you are sure. Go to [the first move for each key](keys.md#a-ke
 4. Speak about it. Do not write it into an issue, a board or a wiki: they are public.
 5. Then go through [Keys](keys.md#a-key-may-be-known): everything the stranger could read counts as known.
 
+### Block an image by hand
+
+For the hour in which Pave or GitHub is down. Somebody from Platform does it inside `clusters`, in `/srv/clusters`. An image has a number: `sha256:` and 64 letters. Each pod of the app shows it in its line `Image`.
+
+1. `blocked/add` with that number, and `R-` with the number of the run record if there is one. All three clusters refuse the image in the same second.
+2. `blocked/ask` with the number says for each cluster whether it would start the image, and who runs it now. It starts nothing.
+3. As soon as GitHub answers, the same line goes onto `main` of `blocked.yaml`: two people bring it in, one of them from Security. Without it an alarm asks after an hour why the line stands only here.
+4. To take a block back: first the line leaves `main`, then `blocked/lift` with the number. While it still stands on `main`, the script refuses.
+
+[Read the scripts](https://github.com/pavedroads/clusters/blob/main/blocked/README.md) first.
+
 ## Not there yet
 
 On 25 December 2026:
@@ -106,4 +117,5 @@ On 25 December 2026:
 - Nobody has followed this page in earnest, but for "A database is lost": that was done three times with a database made for it. What the page says about "goes on" is how it is built. Each part has to be broken on purpose once: see [The calendar](calendar.md).
 - Nobody has the emergency key. The door for it stands, and a practice app went back through it in two seconds, with a key made for the test.
 - A new version without Pave has no way yet.
-- While GitHub is down too, nobody can block an image: the clusters read the list from there.
+- An image was blocked by hand in all three clusters and freed again, with a number that no image has. Nobody has done it with GitHub really down.
+- When the whole computer is off, nobody is called. GitHub's own clock should start the small program that looks for that. So far it has not started it once: only Pave did, and Pave is off then too.

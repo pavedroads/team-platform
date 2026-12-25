@@ -33,7 +33,7 @@ GitHub lets no program press them. The check reads the first nine every hour and
 8. No personal token is let in, and none waits.
 9. Everybody can read each of our images.
 
-GitHub shows the next eight to no program. Security looks at them **once a month**:
+GitHub shows the next ten to no program. Security looks at them **once a month**:
 
 1. Personal tokens are off.
 2. Only owners ask for an App or install one.
@@ -43,10 +43,12 @@ GitHub shows the next eight to no program. Security looks at them **once a month
 6. Members publish public containers only.
 7. Alarms about harmful packages are on.
 8. No rule of ours closes such an alarm by itself.
+9. Our picture is our own mark, and the six repositories that a visitor should open first stand on top.
+10. "Only allow secure two-factor methods" is off until the owner has decided. We suggest to switch it on: then no code by text message counts.
 
 **On the same day** an owner downloads GitHub's log of who did what (settings of the organisation, Logs). GitHub keeps it for 180 days only.
 
-**A new image is private at first.** An owner opens it once: the page of the package, "Package settings", "Change visibility". Never switch on a clean-up of versions without a name: our signatures are such versions.
+**An image that nobody can read?** The hourly check names it. An owner opens it: the page of the package, "Package settings", "Change visibility". Never switch on a clean-up of versions without a name: our signatures are such versions.
 
 ## Our five Apps
 
@@ -94,6 +96,7 @@ On 25 December 2026:
 
 - The hourly check of [settings](https://github.com/pavedroads/org/actions/workflows/settings.yml) ends well. The one of [people](https://github.com/pavedroads/org/actions/workflows/people.yml) ends red until an owner has done by hand what its last lines name.
 - The check on people only adds. An owner takes somebody out by hand.
-- The rules on `main` stand in every public repository of ours. The check `approval` comes repository by repository, and the five apps have it. The rule for versions is still missing where our own tools are made, such as `pave` and `workflows`.
+- The rules on `main` stand in every public repository of ours. The check `approval` is needed for a merge in the five apps, in each new app and in `deployments`. In the others it shows and waits, and GitHub merges without it: a yes there needs a real person with a passkey, and nobody has one.
+- The rule for versions is missing in our seven tools: `agents`, `clusters`, `golden-paths`, `guardrails`, `pave`, `porthos` and `workflows`. Each gets it after its first version.
 - The first keys of the three Apps without a key are not thrown away.
 - Nobody has renewed the key of an App in this way yet.
