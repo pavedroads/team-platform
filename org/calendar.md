@@ -2,11 +2,24 @@
 
 [calendar.yaml](calendar.yaml) names everything that ends or needs another look: the day, who looks, and the page that says what to do. The next one stands on top.
 
+## Pave reminds you
+
+Every morning at eight Pave reads `calendar.yaml` from `main` and opens a card for each line that is near. It lands in the Inbox of the team in `who`. Platform's cards are issues [in this repository](https://github.com/pavedroads/team-platform/issues), Security's are [in `org`](https://github.com/pavedroads/org/issues).
+
+| When | What comes |
+|---|---|
+| 30 days before the day | one card: what it is about, the day, and the page that says what to do |
+| 7 days before | the same, for what comes back sooner than every two months |
+| the morning after the day, when nobody moved it | one more card, which says that it is late |
+
+The same line with the same day never gives a second card. A new day gives a new one.
+
 ## Something is due
 
 1. Open the page that its line names.
 2. Do it, or decide that it can wait, and why.
 3. Write the next day into its line. With `every`, that is one round later. Something that is over: take the line out.
+4. Close the card.
 
 **"No day known"** means that the maker names none. Then `day` is the day on which we look again.
 
@@ -33,8 +46,8 @@ cert-manager 1.19 and External Secrets 2.0 get no mends any more. We run them be
 
 ## Add a line
 
-A short name, then `what`, `day`, `who` (`platform` or `security`), `page`, and `source`: where the day comes from. Add `every` when it comes back.
+A short name, then `what`, `day`, `who` (`platform` or `security`), `page`, and `source`: where the day comes from. Add `every` when it comes back, such as `2 weeks`, `1 month` or `1 year`.
 
 ## Not there yet
 
-On 25 December 2026 Pave does not read this file. It reads the last days of partners, exceptions, guests and images each morning, and nothing else. So somebody from Platform reads this file on the first Monday of each month.
+Nobody checks this file when it changes. When Pave can't read a line, only its own log names that line, and no card comes for it. All the others still have theirs. So look twice at a line that you change: `day` is written as `2027-01-20`, and a `what` with a colon in it stands between quotes.
