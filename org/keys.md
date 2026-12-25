@@ -1,0 +1,144 @@
+# Keys
+
+No key and no password stands on these pages. They say where each one lies.
+
+## A key may be known
+
+Do not wait until you are sure. The first move takes one person.
+
+| What somebody may know | First move, now | Then |
+|---|---|---|
+| a person's GitHub account, passkey or laptop | Security [puts them out](people.md#in-a-hurry) | they come back when Security has seen or heard them |
+| the owner's account on GitHub | the owner: end all sessions, new password, new recovery codes. Nobody else can do it for them | look through their SSH keys, tokens and Apps there, then through the log of the organisation |
+| the account at the registrar | the owner: the same there, and see that the name is locked against a move | compare every [record](domain.md#the-records) |
+| the key of the App `pave` or `pave-approval` | an owner makes a new key on the page of the App and deletes the old one | [An App needs a new key](github.md#an-app-needs-a-new-key) |
+| the secret of the App that people sign in with | an owner makes a second one there and deletes the old one | [The App that people sign in with](sign-in.md#1-the-app-that-people-sign-in-with) |
+| a partner's key | the partner closes it | [set the new one](https://pavedroads.dev/do/set-a-secret/) |
+| a file in `/srv/secrets` | renew it: [the table](#files-on-the-machine-clusters) | look in the logs for who used it |
+| an SSH key that opens the computer or a machine | take its line out of `authorized_keys`, in both machines and on the computer, and its file out of `~/pavedroads/keys` | look at who came in |
+| the owner's own SSH key | the same, and lock a new [copy](#the-copy-of-the-key-that-opens-the-approval-machine) with `age` for a new key | destroy the old copies |
+| the file `key` of the script `machine` | [change it](#files-on-the-computer) | look at who came in |
+| the whole computer, or its disk | suspend the Apps `pave` and `pave-approval` on GitHub | everything on it counts as known: renew all of this page |
+| the key `permit` | Security, in [`/srv/clusters`](machine.md): take away `rules/trust/permit.pub`, then `rules/up rules`. No new copy of an app starts in production any more. What runs goes on. The letterbox of production trusts this key too: [0 copies](machine.md#talk-to-a-cluster), and take away its ConfigMap `permit-key` | the same in a pull request, or the next `machine bring` brings the old half back. Then [make the key service again](#make-a-key-service-again) |
+
+## The four key services
+
+All four are OpenBao. No key comes out of them again: they sign, or they hand a secret to the one app it belongs to. Nobody is administrator there. What somebody may do there is fixed at its first start.
+
+| Where | What it holds | Who may use it |
+|---|---|---|
+| the machine `approval` | `permit`: without it nothing starts in production | the program `pave-approval` |
+| | `pave-approval-calls`: with it `pave-approval` proves to Pave who it is | the same |
+| | `pave-approval-app`: the key of the App `pave-approval` | the same |
+| cluster `platform` | the key of the App `pave` | the program `pave-api` |
+| cluster `nonprod` | the secrets of apps in development and in staging | each app its own |
+| cluster `production` | the secrets of apps in production | each app its own |
+
+On the approval machine every question to the service stands in `/var/log/openbao/audit.log`.
+
+## What opens a key service
+
+After each start a key service is locked.
+
+- **The three in the clusters** open by themselves. The key for it is the Secret `openbao-unseal` in the namespace `openbao`, and a second time the file `/srv/secrets/openbao-CLUSTER.key`. One of the two is enough. Never make a new one for a service that stands: it would be locked for good.
+- **The one on the approval machine** opens by itself too, but only on this computer: its key is locked to the security chip of the computer. With a new mainboard it stays closed, and you need the copy.
+
+### The copy of the key that opens the approval machine
+
+It is a file, `openbao-seal.age`. Only the owner's own SSH key opens it.
+
+- It has to lie in **two places that are not the computer**. Which two stands in [the owner's private note](without-the-owner.md#what-the-owners-private-note-has-to-hold).
+- `machine key copy` prints it, still closed, as long as the computer lives.
+- Try once a year whether it opens.
+- Chip and copy both lost: everything in this service is lost for good. Make it again.
+
+**To open it:**
+
+1. Go to a computer that has the owner's SSH key and the program [`age`](https://github.com/FiloSottile/age). Open `openbao-seal.age` with that key.
+2. Out come 64 characters. They are the key itself: never into a file, a chat or a command line.
+3. Hand them straight on, by standard input. `machine key take` uses them for one start, and the approval machine goes on within seconds. `machine key relock` ties them to a new chip.
+
+## Make a key service again
+
+You need this when its key is lost, or when an App needs a new key.
+
+**The approval machine.** Two people, one from Platform and one from Security. Choose a quiet hour.
+
+1. On `approval`: stop OpenBao, empty `/opt/openbao/data`, start OpenBao. It makes a new `permit` and a new `pave-approval-calls`.
+2. `key-service/up app` brings in the key of the App, from a new file. The script lies in `approval/` of [guardrails](https://github.com/pavedroads/guardrails).
+3. Start the unit `pave-approval` again. It would use its old pass for up to 16 minutes.
+4. `key-service/up public FOLDER` writes two public halves into that folder: `permit.pub` and `approval.jwks.json`.
+5. Both go to `rules/trust/` in [clusters](https://github.com/pavedroads/clusters), in one pull request that Security reads. [Bring it in](machine.md#how-a-change-gets-in) with these steps: `rules/up rules`, `up programs`, `up letters`.
+6. [Start again](machine.md#talk-to-a-cluster) `people`, `letterbox-production` and, once it is there, `pave-api`. They may read the new halves only when they start.
+7. Put every app live once more. Old permits do not count any more, so until then no new copy of an app starts in production. What runs goes on.
+
+**In a cluster.** Nobody has tried this yet. Do it in `nonprod` first.
+
+1. In the namespace `openbao` of that cluster take away two things: the claim `data-openbao-0`, which is the disk, and the pod `openbao-0`. **Leave the StatefulSet and the Secret `openbao-unseal`.** The StatefulSet makes both again, empty. Without it `up` would say that all is well, and make nothing.
+2. In `platform`: `up pave_key`, with the new file of the App.
+3. In `nonprod` or `production`: `up planes`. Then every secret has to go in again, and nobody has a list of the values: each team [sets its own](https://pavedroads.dev/do/set-a-secret/).
+
+## Files on the machine `clusters`
+
+All in `/srv/secrets`. Only the user `demo` reads them. To renew one: take the file away, then follow its line. The step makes a new one. The steps lie in `/srv/clusters`.
+
+| File | What it opens | A new one |
+|---|---|---|
+| `store/filler.password` | adds images to both of our stores | take the container `filler` away too, then `up images signed_store` |
+| `store/approval.password` | adds permits to the signed store | `up images signed_store`. Then `approval/up store` on the approval machine, from [guardrails](https://github.com/pavedroads/guardrails/blob/main/approval/up). It takes by standard input the password, a new line, and `store/ca.crt` |
+| `store/ca.key`, `store/tls.key` | the certificate of that store | [Certificates](certificates.md#our-store-of-signed-images) |
+| `openbao-CLUSTER.key` | the key service of a cluster | never alone, see above |
+| `files/` | the box with files and copies of data. `admin` reads all of it, each `copies-` account only adds | take the whole folder and the container `files` away, then `up files`. The new `copies-` values also go on the shelf `platform/copies`, with `put-secret` |
+| `opensearch-admin` | every line that a program wrote | no way is worked out yet |
+| `lines-nonprod`, `lines-production` | may write lines, reads none | take the Secret `opensearch-admin-credentials` away in that cluster, then `up collect`. Then start the DaemonSet `fluent-bit` again, in `openriti-observability-plane` there: it reads the password only when it starts. `check` twice: the number of lines has to grow |
+| `sign-in/seed` | the passwords of all invented people | [A new seed](sign-in.md#5-a-new-seed) |
+| `sign-in/github-client-secret` | our sign-in may ask GitHub who somebody is | [The App that people sign in with](sign-in.md#1-the-app-that-people-sign-in-with) |
+| `portal/` | the portal and the sign-in know each other | `sign-in/up`, then `sign-in/up settings` |
+| `letters/` | opens a secret that a team sent for an app | `up letters`. It prints a new public half: that goes into `letterbox/keys/` of [clusters](https://github.com/pavedroads/clusters), and into a new version of the command `pave`. Then [start the letterbox again](machine.md#talk-to-a-cluster) |
+
+## Files on the machine `approval`
+
+| File | What it opens |
+|---|---|
+| `/etc/openbao/*.password` | the two users of the key service there: one signs, one brings in the key of the App |
+| `/etc/pave-approval/pave-approval.password` | the first of these two, for the program |
+| `/etc/pave-approval/store.password` | the signed store, to add permits |
+| `/etc/pave-approval/stand-in.seed` | the passkeys of the invented people. **It must never meet** `sign-in/seed`: whoever has both can play two people |
+
+Its memory of every yes and every passkey is `/var/lib/pave-approval/approval.db`. It is no key, but without it everybody has to add their passkey again.
+
+## Files on the computer
+
+In `~/pavedroads`:
+
+| File | What it opens |
+|---|---|
+| `key` | the user `demo` in both machines, for the script `machine` |
+| `keys/` | nothing: public halves. But whoever has one in here can enter **both** machines, as soon as these are made again |
+| `settings` | nothing: what belongs to this one computer. Never into Git |
+
+**`key` is known?** Make a new pair beside it. Put its public half into `authorized_keys` of the user `demo` in both machines, then change the file, then take the old half out. **Do not delete `key` first:** `machine up` would make a new one that no machine knows. **It is lost?** Then only somebody with an SSH key of their own in both machines gets in, and does the same.
+
+**Whoever may start containers on the computer can use every key on it.** That right stays with its owner alone.
+
+## Keys of a person
+
+- **The passkey for a yes**, at `approve.pavedroads.localhost`. Lost: [My key is gone](https://pavedroads.dev/do/my-key-is-gone/).
+- **The passkey for the sign-in.** Lost: sign in through GitHub and make a new one.
+- **The emergency key**, for whoever is on call. It can only go back a version or stop an app.
+
+## What has no key
+
+- Building, signing and copying images: GitHub vouches for each run. There is nothing to steal.
+- Three of our five Apps: see [GitHub](github.md#our-five-apps).
+- A laptop: no secret of ours goes there.
+
+## Not there yet
+
+On 25 December 2026:
+
+- Nobody has made a key service again, renewed a file, or opened the approval machine with the copy after a real loss.
+- That the copy lies in two places that are not the computer is not confirmed.
+- A copy that only two people together can open is planned.
+- The emergency key has no door yet.
+- Whoever holds the whole computer holds its keys. Only a key service outside the computer would change that, and it [costs money](costs.md).

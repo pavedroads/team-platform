@@ -1,0 +1,285 @@
+# Everything that ends or needs another look. The next one on top. What to do with it: calendar.md
+# day: the last day, or the day to look again. every: how often it comes back. source: where the day comes from, seen on 25 December 2026.
+# A partner, an exception, a guest and an image of ours have their day in a file of their own.
+
+domain-records:
+  what: The records of pavedroads.dev are not set. First the two proofs, then the addresses
+  day: 2027-01-08
+  who: platform
+  page: domain.md
+  source: our own choice
+kyverno-release:
+  what: Kyverno runs as release candidate v1.20.1-rc.2. Move to v1.20.1 when it is out. No day known
+  day: 2027-01-08
+  every: 2 weeks
+  who: security
+  page: machine.md
+  source: https://github.com/kyverno/kyverno/releases
+rota:
+  what: The last week on the list begins. Without a new line the same two stay on call for ever. Write the next weeks into rota.yaml of org
+  day: 2027-01-11
+  every: 3 months
+  who: platform
+  page: people.md
+  source: https://github.com/pavedroads/org
+second-owner:
+  what: Is there a second owner, and the private note of the first
+  day: 2027-01-25
+  who: security
+  page: without-the-owner.md
+  source: our own choice
+openriti-release:
+  what: OpenRiti runs as preview v1.4.0-m.4 with observability modules 0.10 and 0.11. Move to v1.4.0 when it is out. No day known
+  day: 2027-01-25
+  every: 1 month
+  who: platform
+  page: machine.md
+  source: https://openriti.dev/docs/releases/release-and-support-process
+cert-manager:
+  what: cert-manager 1.19 got its last mend. Support ended on 8 July 2026. Move as soon as OpenRiti tests with a newer one
+  day: 2027-01-25
+  every: 1 month
+  who: platform
+  page: machine.md
+  source: https://cert-manager.io/docs/releases/
+external-secrets:
+  what: External Secrets 2.0 got its last mend. Support ended on 6 March 2026. Move as soon as OpenRiti tests with a newer one
+  day: 2027-01-25
+  every: 1 month
+  who: platform
+  page: machine.md
+  source: https://external-secrets.io/latest/introduction/stability-support/
+kgateway:
+  what: kgateway 2.3. Its maker is at 2.5. No day known. Move as soon as OpenRiti tests with a newer one
+  day: 2027-01-25
+  every: 1 month
+  who: platform
+  page: machine.md
+  source: https://github.com/kgateway-dev/kgateway/releases
+prometheus:
+  what: Prometheus 3.15 got its last mend. Support ended on 6 November 2026. Move as soon as OpenRiti tests with a newer one
+  day: 2027-01-25
+  every: 1 month
+  who: platform
+  page: machine.md
+  source: https://endoflife.date/prometheus
+qemu:
+  what: QEMU 11.1.4, the wall around both machines. Is there a newer one in Debian's backports
+  day: 2027-01-25
+  every: 1 month
+  who: platform
+  page: machine.md
+  source: https://tracker.debian.org/pkg/qemu
+libslirp:
+  what: libslirp 4.9.8, the network of both machines. Take 4.9.9 when Debian has it. No day known
+  day: 2027-01-25
+  every: 1 month
+  who: platform
+  page: machine.md
+  source: https://tracker.debian.org/pkg/libslirp
+machine-base:
+  what: The base image of the containers that carry the machines, debian trixie-20261218-slim. Take the newest one
+  day: 2027-01-25
+  every: 1 month
+  who: platform
+  page: machine.md
+  source: https://hub.docker.com/_/debian
+try-a-copy:
+  what: Bring one copy of data back into an empty place and look at it. By hand, until a program does it each month
+  day: 2027-01-25
+  every: 1 month
+  who: platform
+  page: machine.md
+  source: our own choice
+github-by-hand:
+  what: Look at the eight buttons that no program can read, and download GitHub's log. GitHub keeps it for 180 days
+  day: 2027-01-25
+  every: 1 month
+  who: security
+  page: github.md
+  source: https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization
+keycloak:
+  what: Keycloak 26.8 gets mends until 26.9 is out. No day known. Read what changes before you move
+  day: 2027-01-25
+  every: 3 months
+  who: platform
+  page: sign-in.md
+  source: https://endoflife.date/keycloak
+kyverno-1.20:
+  what: Kyverno 1.20 gets mends until 1.21 is out, which its maker expects in February 2027
+  day: 2027-02-15
+  who: security
+  page: machine.md
+  source: https://kyverno.io/docs/installation/releases/
+kubernetes-1.35:
+  what: Kubernetes 1.35 gets no more mends. Choose the next one that OpenRiti is tested with
+  day: 2027-02-28
+  who: platform
+  page: calendar.md
+  source: https://kubernetes.io/releases/patch-releases/
+barman-cloud:
+  what: The image barman-cloud has no signature of its maker, so we compared it by hand. Look again
+  day: 2027-03-25
+  every: 3 months
+  who: security
+  page: machine.md
+  source: https://github.com/pavedroads/images/blob/main/barman-cloud.yaml
+nats-images:
+  what: The images nats-box and nats-exporter have no signature of their maker either. Look again
+  day: 2027-03-25
+  every: 3 months
+  who: security
+  page: machine.md
+  source: https://github.com/pavedroads/images
+github-apps-without-a-key:
+  what: Three Apps sign in without a key. For GitHub this is a public preview. No day known. Is it still there, and did it change
+  day: 2027-03-25
+  every: 3 months
+  who: security
+  page: github.md
+  source: https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps
+openbao:
+  what: OpenBao 2.7 gets mends until 2.8 is out. No day known
+  day: 2027-03-25
+  every: 3 months
+  who: security
+  page: keys.md
+  source: https://endoflife.date/openbao
+system-images:
+  what: The two systems for a new machine, Debian 13 of 17 December 2026 and Ubuntu 26.04 of 12 December 2026. Take newer ones
+  day: 2027-03-25
+  every: 3 months
+  who: platform
+  page: machine.md
+  source: https://cloud.debian.org/images/cloud/trixie/
+cloudnative-pg:
+  what: CloudNativePG 1.31 gets no more mends from about June 2027 on
+  day: 2027-06-01
+  who: platform
+  page: machine.md
+  source: https://cloudnative-pg.io/docs/devel/supported_releases/
+flux:
+  what: Flux 2.10, which brings files into the clusters. No day known
+  day: 2027-06-25
+  every: 6 months
+  who: platform
+  page: machine.md
+  source: https://endoflife.date/flux
+opensearch:
+  what: OpenSearch 3.9, the store of lines. Its maker is at 3.10. No day known
+  day: 2027-06-25
+  every: 6 months
+  who: platform
+  page: machine.md
+  source: https://endoflife.date/opensearch
+confirm-the-lists:
+  what: Each lead confirms their team, and Security the list of strong accounts, name by name
+  day: 2027-06-25
+  every: 6 months
+  who: security
+  page: people.md
+  source: our own rule
+cilium:
+  what: Cilium 1.19. Its maker mends the newest three, so it ends when 1.22 is out. No day known
+  day: 2027-06-25
+  every: 6 months
+  who: platform
+  page: machine.md
+  source: https://docs.cilium.io/en/stable/contributing/release/organization/
+sigstore-root:
+  what: The file with Sigstore's own keys, rules/trust/trusted_root.json in clusters. When Sigstore changes them, new signatures are refused
+  day: 2027-06-25
+  every: 6 months
+  who: security
+  page: keys.md
+  source: https://github.com/sigstore/root-signing
+approval-key-copy:
+  what: Do both copies of the approval machine's key still lie in their places, and does one open it
+  day: 2027-06-25
+  every: 1 year
+  who: security
+  page: keys.md
+  source: our own rule
+costs:
+  what: What was used on GitHub, and is the budget still 0
+  day: 2027-06-25
+  every: 6 months
+  who: platform
+  page: costs.md
+  source: our own rule
+these-pages:
+  what: Somebody who did not write these pages reads all of them, and mends what is wrong
+  day: 2027-06-25
+  every: 6 months
+  who: platform
+  page: README.md
+  source: our own rule
+break-it-on-purpose:
+  what: Switch off each part once, one after the other, and follow the first five minutes
+  day: 2027-06-25
+  every: 1 year
+  who: platform
+  page: first-five-minutes.md
+  source: our own rule
+clusters-restart:
+  what: Certificates of the three clusters. They end on 25 December 2027, and a restart from 28 August 2027 on renews them
+  day: 2027-10-25
+  every: 1 year
+  who: platform
+  page: certificates.md
+  source: https://docs.k3s.io/cli/certificate
+debian-12:
+  what: Debian 12. None of our own bases stands on it, but images of other makers may. Its long care ends
+  day: 2028-06-30
+  who: platform
+  page: machine.md
+  source: https://endoflife.date/debian
+debian-13:
+  what: Debian 13, under both machines and most of our bases. Its security team stops. Volunteers go on until 30 June 2030
+  day: 2028-08-09
+  who: platform
+  page: machine.md
+  source: https://endoflife.date/debian
+domain:
+  what: pavedroads.dev ends. The owner renews it
+  day: 2028-12-24
+  every: 2 years
+  who: platform
+  page: domain.md
+  source: the account at the registrar
+store-certificate:
+  what: The certificate of our store of signed images ends. Afterwards no new copy of an app starts
+  day: 2029-03-28
+  who: platform
+  page: certificates.md
+  source: made on 25 December 2026 for 825 days
+node-26:
+  what: Node 26, the base of most of our apps, gets no more mends
+  day: 2029-04-30
+  who: platform
+  page: machine.md
+  source: https://endoflife.date/nodejs
+postgresql-18:
+  what: PostgreSQL 18, the database of our apps, gets no more mends
+  day: 2030-11-14
+  who: platform
+  page: machine.md
+  source: https://endoflife.date/postgresql
+haproxy-3.4:
+  what: HAProxy 3.4, the inner door, gets no more mends. The outer one comes with Debian
+  day: 2031-04-01
+  who: platform
+  page: machine.md
+  source: https://endoflife.date/haproxy
+java-25:
+  what: Java 25, the base of apps in Java, gets no more mends. Its maker says at least September 2033
+  day: 2033-09-30
+  who: platform
+  page: machine.md
+  source: https://adoptium.net/support/
+own-certificate-makers:
+  what: Our own makers of certificates end, for the store, for the link and for the clusters. They were made for ten years
+  day: 2036-12-22
+  who: platform
+  page: certificates.md
+  source: made on 25 December 2026 for 3650 days

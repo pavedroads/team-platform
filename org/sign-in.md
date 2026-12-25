@@ -1,0 +1,91 @@
+# The sign-in
+
+People sign in with their GitHub account. Our own sign-in, Keycloak, runs in the cluster `platform`, namespace `sign-in`. The program `people` beside it reads [org](https://github.com/pavedroads/org) every 30 seconds and lets in who stands there.
+
+Its files are in [`sign-in/`](https://github.com/pavedroads/clusters/tree/main/sign-in) of `clusters`.
+
+## Nobody can sign in
+
+| You see | Do |
+|---|---|
+| GitHub itself is down | wait |
+| [the test page](#is-keycloak-well) does not open | `check` inside `clusters`. Then `sign-in/up`: it is safe to repeat |
+| GitHub says that the address does not fit | the callback address in the App is wrong, see [1](#1-the-app-that-people-sign-in-with) |
+| the sign-in comes back from GitHub with an error | the secret of the App is wrong or gone, see [1](#1-the-app-that-people-sign-in-with) |
+| "HTTPS required" | in the realm file, `sslRequired` has to be `none`. We come in through SSH |
+| `people` prints `HELD` | many would go at once, so it took nobody out. See [People](people.md#somebody-goes) |
+| the password of an invented person is right, and does not work | five wrong tries lock for a minute. Wait |
+
+**Nothing helps?** There is a second way without the database: `SIGN_IN_FILES_ONLY=yes` in `settings.env`, then `sign-in/up`. Everybody comes from files then. Take it back afterwards.
+
+### Is Keycloak well?
+
+Open `http://login.pavedroads.localhost:7080/realms/pavedroads/.well-known/openid-configuration`. A page full of words in brackets means that Keycloak answers. The bare address says "not found" also when all is well.
+
+## 1. The App that people sign in with
+
+Today that is `porthos`, later [`sign-in`](github.md#the-sixth-app-waits-for-a-yes).
+
+- Its callback address has to be exactly `http://login.pavedroads.localhost:7080/realms/pavedroads/broker/github/endpoint`.
+- It never gets more rights, and "Device flow" stays off.
+
+A new client secret:
+
+1. An owner makes a second one on the page of the App.
+2. It goes into `/srv/secrets/sign-in/github-client-secret` on `clusters`. Never into a chat, never into a command line.
+3. `sign-in/up`, then [start Keycloak again](machine.md#talk-to-a-cluster).
+4. Sign in once yourself. Then delete the old one on GitHub.
+
+## 2. You want to change something
+
+1. Edit `sign-in/pavedroads-realm.json`. Never click in Keycloak: the file wins.
+2. `sign-in/check/try.sh` tries it with a Keycloak of its own.
+3. Pull request. Then [bring it in](machine.md#how-a-change-gets-in) with `sign-in/up settings`.
+
+## 3. We are locked out
+
+Nobody is administrator of Keycloak. That is on purpose. The way back needs two people, one from Platform and one from Security:
+
+1. Stop Keycloak: [0 copies](machine.md#talk-to-a-cluster).
+2. Run Keycloak's own `kc.sh bootstrap-admin service` once, with the same settings for the database.
+3. Start Keycloak, and mend what is broken with this one account.
+4. **Delete that account again**, both of you looking.
+
+## 4. Somebody has to go now
+
+[In a hurry](people.md#in-a-hurry) says how one person goes.
+
+If the sign-in itself may be in wrong hands, set Keycloak to [0 copies](machine.md#talk-to-a-cluster). Within ten minutes nobody has a pass any more. Production goes on.
+
+## 5. A new seed
+
+The passwords of all invented people come from one file. To change them all:
+
+1. Take away `/srv/secrets/sign-in/seed`.
+2. `sign-in/up`, then [start `people` again](machine.md#talk-to-a-cluster). Half a minute later all of them are new.
+
+Real people are not touched.
+
+## 6. After an update of OpenRiti's signals
+
+Run `sign-in/up observer`. The update takes away the way in which the program `observer` proves who it is, and the portal then shows no logs.
+
+## 7. After a cluster was made again
+
+It has new keys. Pave has to know their public halves, or it does not believe that cluster. `up programs` writes them, for Pave's programs in both of their namespaces. A whole `up` does it too. By hand there is nothing to do.
+
+## 8. Where our address stands
+
+`ADDRESS` in [settings.env](https://github.com/pavedroads/clusters/blob/main/settings.env) is the one place. Keycloak and OpenRiti's charts can't read it, so their files carry it too, and a test compares them. Change all of them in one pull request, then [bring it in](machine.md#how-a-change-gets-in) with a whole `up` and `sign-in/up settings`. Nobody has tried a move yet. Afterwards all passkeys have to be made again. More: [An address of its own](domain.md#an-address-of-its-own-for-the-demo).
+
+## 9. Before each update of Keycloak, and twice a year
+
+Read the [list of changes](https://www.keycloak.org/docs/latest/upgrading/). Three of the last four small versions changed something that we use. Keycloak mends only its newest small version, so waiting is no way out.
+
+## Not there yet
+
+On 25 December 2026:
+
+- No real person has come in to the end. The last button in the browser was not pressed.
+- The database of the sign-in has no copy. If it is lost, the accounts come back from `org`. Sessions, the passkeys for the sign-in and 30 days of events do not.
+- Nobody has tried the way back in when we are locked out.

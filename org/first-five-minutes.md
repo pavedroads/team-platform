@@ -1,0 +1,92 @@
+# The first five minutes
+
+Production is built to go on without Pave, without GitHub and without the sign-in. If customers are served, you have time.
+
+Tell a second person in one sentence what you see. If nobody answers, go on alone: to stop something, or to go back, one person is enough.
+
+A link to `pavedroads.dev` does not open? Take the same path behind `https://pavedroads.github.io/handbook`.
+
+| What you see | Go to |
+|---|---|
+| No page opens at all | [Nothing answers](#nothing-answers) |
+| The pages open, but the sign-in does not work | [Nobody can sign in](#nobody-can-sign-in) |
+| `pave` and the portal do not answer | [Pave is silent](#pave-is-silent) |
+| People say yes, and nothing happens | [No yes goes through](#no-yes-goes-through) |
+| One app does worse than before | [An app fails](#an-app-fails) |
+| A key, a password or a laptop is gone | [A key may be known](#a-key-may-be-known) |
+| Something was done in our name, and nobody of us did it | [A stranger is inside](#a-stranger-is-inside) |
+
+## Nothing answers
+
+1. Are you connected? The pages open only through SSH: [the door](machine.md#the-door).
+2. On the computer, `machine status`. Seven lines have to say "Up". If not: `machine up`, then wait five minutes.
+3. Seven are up, and the computer or the machine was restarted: `power on` inside `clusters`. **It first stops all three clusters, production too, for some minutes.** Without a restart do not begin with it.
+4. In all other cases: `machine check` on the computer, then `check` inside `clusters`. The first bad line names the part.
+
+The data lies on the disks and stays there.
+
+## Nobody can sign in
+
+1. Look at [GitHub's own status](https://www.githubstatus.com). People sign in through GitHub. If GitHub is down, wait.
+2. Only one person can't sign in: see [People](people.md#somebody-can-not-come-in).
+3. Open `http://login.pavedroads.localhost:7080/realms/pavedroads/.well-known/openid-configuration`. A page full of words in brackets means that Keycloak answers: go to [The sign-in](sign-in.md#nobody-can-sign-in).
+4. No such page? Keycloak or its database is down: `check` inside `clusters` says which one. The bare address says "not found" also when all is well, so do not test with it.
+
+While this lasts nobody can say yes either. Production goes on.
+
+## Pave is silent
+
+1. Look at [GitHub's own status](https://www.githubstatus.com). Without GitHub no new version goes out: wait.
+2. `check` inside `clusters`. Then [start Pave's programs again](machine.md#talk-to-a-cluster): in `pave` and, for the one that brings versions to the clusters, in `flux-system`.
+3. An app has to go back now: **the way by hand is not there yet.** Wait for Pave. It harms customers, and you can't wait? Then two things are left. Nobody has tried the first: [block its image](#a-stranger-is-inside), and take its pods in production away, so that no new one starts. The last one is `power off` inside `clusters`: it stops all of production.
+4. A new version has to go out now: **not there yet either.** It waits for Pave.
+
+The page for a yes still works. Everything that waited goes on when Pave is back.
+
+## No yes goes through
+
+1. `machine status`: is `approval` up? If not: `machine up`.
+2. Open `http://approve.pavedroads.localhost:7080`. If it does not open, read the console: `machine compose logs approval`. "Waiting for the key" means: `machine key take`, and [the copy of its key](keys.md#the-copy-of-the-key-that-opens-the-approval-machine).
+3. The page opens, but the check `approval` on GitHub stays open: see [An App of ours does not work](github.md#an-app-of-ours-does-not-work).
+
+**While the approval machine is down, no alarm rings.** Somebody has to look at the figures in the portal every hour.
+
+Never switch off a rule on GitHub to get a change through. That is what a stranger would ask you to do.
+
+## An app fails
+
+1. Something went live in the last hour: go back. One person is enough: [Go back a version](https://pavedroads.dev/do/go-back-a-version/).
+2. It harms customers, and there is no good version: [Stop something](https://pavedroads.dev/do/stop-something/).
+3. You have an alarm: its word has a page, such as [calls fail](https://pavedroads.dev/alarms/calls-fail/).
+4. All apps fail at once: it is not the app. Go to [Nothing answers](#nothing-answers).
+
+## A key may be known
+
+Do not wait until you are sure. Go to [the first move for each key](keys.md#a-key-may-be-known).
+
+## A stranger is inside
+
+1. Put the person out whose account it is. Security does this alone: [Somebody has to go now](people.md#in-a-hurry).
+2. Stop what the stranger can reach. Take the smallest switch that is large enough:
+
+| Switch | What it stops | What goes on |
+|---|---|---|
+| [Stop one app](https://pavedroads.dev/do/stop-something/) | that app | everything else |
+| Block one image: its line into `rules/security/blocked.yaml` in `/srv/clusters`, then `rules/up rules`. On the same day the same line goes by pull request into [`blocked.yaml`](https://github.com/pavedroads/guardrails/blob/main/blocked.yaml) and into that file of [clusters](https://github.com/pavedroads/clusters/blob/main/rules/security/blocked.yaml), or the next change takes it out again | every new start of that image | a copy that runs already |
+| Suspend the App `pave` on GitHub (an owner, in the settings of the organisation) | everything that Pave does on GitHub | production |
+| `machine compose stop approval` | every new version in production, every alarm | production |
+| Set Keycloak to [0 copies](machine.md#talk-to-a-cluster) | every sign-in, within ten minutes | production |
+| `power off` inside `clusters` | all three clusters, also production | the approval machine |
+| `machine down` on the computer | everything | the data stays |
+
+3. Delete nothing, and clean nothing. Write down what you saw, and when.
+4. Speak about it. Do not write it into an issue, a board or a wiki: they are public.
+5. Then go through [Keys](keys.md#a-key-may-be-known): everything the stranger could read counts as known.
+
+## Not there yet
+
+On 25 December 2026:
+
+- Nobody has followed this page in earnest. What it says about "goes on" is how it is built. Each part has to be broken on purpose once: see [The calendar](calendar.md).
+- Pave, the page for a yes and the alarms are being built.
+- Going back by hand has no program yet, and neither has a new version without Pave.
