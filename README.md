@@ -32,4 +32,4 @@ No secret, no customer, no incident, no open flaw. Everybody can read these page
 
 These pages are from 25 December 2026. On that day we were still building the platform, and `pave` with it. [What runs today](https://pavedroads.github.io/handbook/look-up/what-runs-today/) is the list that counts.
 
-A link to `pavedroads.dev` does not open? Take the same path behind `https://pavedroads.github.io/handbook`.
+Our wikis and the handbook are [one site with one search](https://pavedroads.github.io/handbook/teams/).
