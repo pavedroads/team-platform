@@ -12,18 +12,22 @@ One computer carries two virtual machines. `clusters` holds the three clusters. 
 
 ## After a restart of the computer
 
-Everything starts by itself: both machines, then the three clusters. Wait five minutes, then go through "Is it well?" above.
+You typed `machine down` before? Then everything stays off until you type `machine up`. You did not? Then Docker starts both machines by itself.
 
-- Fewer than seven are up: `machine up`.
+`machine up` ends after 20 seconds and says "ready". That means the machines, not yet the pages: customers can pay after about two minutes, and every program runs after about four. Until then a page says "Not there right now". Then go through "Is it well?" above.
+
+- Fewer than seven are up: `machine up`. It is safe to repeat, and leaves alone what is well.
 - All are up, but no page opens: `power on` inside `clusters`. The clusters are up, but the names inside them are broken until this has run. **It first stops all three clusters, production too, for some minutes.** The machine does this by itself after each start, so you need it only when that did not work.
 
 ## Before you restart the computer
 
-The computer gives Docker 90 seconds to stop, and the clusters may need 125. So stop them first, or the databases lose their power in the middle of a write.
+The computer gives Docker 90 seconds to stop. The clusters needed 84 of them on 25 December 2026, and may need 125. So stop them first.
 
-1. `machine down`. The machine stops its clusters first, and `machine down` waits for that.
+1. `machine down`, about a minute and a half. It has ended when the last network is removed.
 2. Restart the computer.
-3. `machine up`. Five minutes later "Is it well?".
+3. `machine up`, 20 seconds. Four minutes later "Is it well?".
+
+**Forgot the first step?** Then nothing is lost either. A database ends within ten seconds. One that has no time for that reads again what it wrote down last, and goes on. The one on the second node of production does that after each stop, and it takes a second.
 
 Only one machine has to restart? `machine restart clusters` or `machine restart approval`.
 
@@ -146,9 +150,9 @@ What is out of its maker's care stands in [the calendar](calendar.md).
 
 On 25 December 2026:
 
-- The whole computer was never restarted with all of this on it. So nobody has seen yet how the clusters stop and start with it.
+- The whole computer was never restarted with all of this on it. What was tried: `machine down` and `machine up` for everything, and `machine restart` for each machine alone. All came back by itself.
 - No clone of the repository lies on the computer, and nobody has started the machines from one. The first `machine up` from there makes their containers new, so both machines restart once.
 - Kubernetes was never moved to a newer version here.
-- The three clusters may take 1,536 MiB more memory together than the machine has. That holds only as long as not all of them are full at once. So do not type `power sizes` before you have decided: a larger machine, or fewer versions of the apps side by side. The numbers stand at the top of [`sizes.list`](https://github.com/pavedroads/clusters/blob/main/sizes.list), and `measure` shows what is in use.
+- The three clusters may take 1,536 MiB more memory together than the machine has. That holds only as long as not all of them are full at once. The line `shared` in [`sizes.list`](https://github.com/pavedroads/clusters/blob/main/sizes.list) says so, and `measure` shows what is in use. More room means a larger machine, or fewer versions of the apps side by side.
 - No copy of data leaves the computer.
 - `down` and `up` with everything on it: only a single database was lost and brought back on purpose, never all of them at once.
