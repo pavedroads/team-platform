@@ -8,13 +8,21 @@ How a team asks for this with Pave stands in the handbook: [Somebody joins, move
 
 Somebody has to go **now**. One person from Security does it alone:
 
-1. On `http://approve.pavedroads.localhost:7080`, "out". Within five minutes every pass of this person has ended.
-2. That page is down? The program `people` can do it: `main.ts out`, with the name and with your own, in its pod in the cluster `platform`, namespace `sign-in`.
+1. On [the page for a bad hour](http://approve.pavedroads.localhost:7080/hurry/out). It says when their sign-in has closed. A pass that they still hold ends by itself within ten minutes.
+2. That page is down, or it says that the sign-in does not answer? Somebody from Platform does it inside `clusters`, with the name and with their own:
+
+    ```console
+    $ /srv/tools/kubectl --context k3d-platform -n sign-in exec deploy/people -- /nodejs/bin/node /app/main.ts out owen-price amara-mensah
+    ```
+
+    It answers `owen-price was put out by amara-mensah`. An error that says "does not answer" means that Keycloak itself is silent: set it to [0 copies](machine.md#talk-to-a-cluster). Then nobody signs in any more, and every pass ends within ten minutes.
 3. On GitHub, an owner removes them from the organisation (People).
-4. **On the same day** take them out of `org`, the line and the number. Otherwise the check invites them again.
+4. After the page, Pave takes their line and their number out of `org` by itself. **After the way by hand, do it on the same day**, or the check invites them again.
 5. Did they have a [strong account](#a-strong-account), or a key for the door? Close those too.
 
 Being out for an hour costs little. Do not wait until you are sure.
+
+**They may come in again?** Two people say so on the same page, one of them from Security. Pave asks in `org` for what it took out, and somebody from Security reads that change. The page says "is in again" when all of it is done. Then they need a new passkey, because theirs are gone.
 
 ## Somebody comes
 
