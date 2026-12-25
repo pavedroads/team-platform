@@ -28,6 +28,13 @@ second-owner:
   who: security
   page: without-the-owner.md
   source: our own choice
+copies-exercise:
+  what: Bring a copy back beside its database and count, one of Pave, one of the sign-in and one of an app. A copy that nobody ever brought back is a hope
+  day: 2027-01-25
+  every: 1 month
+  who: platform
+  page: machine.md
+  source: our own choice
 openriti-release:
   what: OpenRiti runs as preview v1.4.0-m.4 with observability modules 0.10 and 0.11. Move to v1.4.0 when it is out. No day known
   day: 2027-01-25

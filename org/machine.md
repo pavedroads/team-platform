@@ -106,6 +106,8 @@ Afterwards:
 
 Databases and files of apps are copied into a box of their own. For seven days nobody can change or delete a copy there. A change leaves its database after four minutes at the latest, and a whole copy is made every night. How one comes back: [A database is lost](first-five-minutes.md#a-database-is-lost).
 
+**Once a month somebody tries it.** `copies/try` inside `clusters` brings a copy back beside its database, compares, and takes it away again. The database goes on working. Do it for the one of Pave, the one of the sign-in and one of an app. On 25 December 2026 all three kinds came back, those of the sign-in and of two apps within a minute each.
+
 **That box lies on the same disk.** If the disk of the computer dies, the data and its copies are both gone. What is not lost: everything on GitHub.
 
 ## The disk is full
