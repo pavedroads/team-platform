@@ -13,6 +13,7 @@ A link to `pavedroads.dev` does not open? Take the same path behind `https://pav
 | `pave` and the portal do not answer | [Pave is silent](#pave-is-silent) |
 | People say yes, and nothing happens | [No yes goes through](#no-yes-goes-through) |
 | One app does worse than before | [An app fails](#an-app-fails) |
+| A database is gone, or an app has forgotten everything | [A database is lost](#a-database-is-lost) |
 | A key, a password or a laptop is gone | [A key may be known](#a-key-may-be-known) |
 | Something was done in our name, and nobody of us did it | [A stranger is inside](#a-stranger-is-inside) |
 
@@ -60,6 +61,21 @@ Never switch off a rule on GitHub to get a change through. That is what a strang
 3. You have an alarm: its word has a page, such as [calls fail](https://pavedroads.github.io/handbook/alarms/calls-fail/).
 4. All apps fail at once: it is not the app. Go to [Nothing answers](#nothing-answers).
 
+## A database is lost
+
+The copies lie outside the clusters, and nobody can delete them. So take the time to read.
+
+1. `copies/back` inside `clusters`, with nothing behind it, says for every database whether it lives. It changes nothing.
+2. `SILENT`: it does not answer, but its disk is still there. Nothing is lost. Look why it does not start, and take no disk away.
+3. `LOST`, or `NEW` when an empty one stands in its place already: that line of the answer is what you type next. It says from which second on everything is lost. It still changes nothing.
+4. The same with `now` behind it brings the database back. A small one answers after a minute, under its old name, and nobody has to point an app to it. For `NEW` it is `now instead`: that takes the empty one away first.
+5. Tell the team which minutes are lost. You lose five at most.
+
+- **It was the sign-in?** Whoever was put out in the lost minutes is in again: [put them out](people.md#in-a-hurry) once more.
+- **It was Pave's?** Its run records of the lost minutes still stand in the copy of the records. The next night Security hears that the two differ, and that is right.
+
+Everything else about that day stands [beside the script](https://github.com/pavedroads/clusters/blob/main/copies/README.md).
+
 ## A key may be known
 
 Do not wait until you are sure. Go to [the first move for each key](keys.md#a-key-may-be-known).
@@ -87,7 +103,7 @@ Do not wait until you are sure. Go to [the first move for each key](keys.md#a-ke
 
 On 25 December 2026:
 
-- Nobody has followed this page in earnest. What it says about "goes on" is how it is built. Each part has to be broken on purpose once: see [The calendar](calendar.md).
+- Nobody has followed this page in earnest, but for "A database is lost": that was done three times with a database made for it. What the page says about "goes on" is how it is built. Each part has to be broken on purpose once: see [The calendar](calendar.md).
 - Nobody has the emergency key. The door for it stands, and a practice app went back through it in two seconds, with a key made for the test.
 - A new version without Pave has no way yet.
 - While GitHub is down too, nobody can block an image: the clusters read the list from there.

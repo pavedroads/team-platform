@@ -82,13 +82,18 @@ With 0 copies a program stands still, with 1 it runs. To start one again: 0, the
 
 ## Build the clusters again
 
-`down --keep`, then `up`, inside `clusters`. It takes about ten minutes, and it is the last way out. **Gone for good: the data of the apps, all secrets in the key services there, Pave's records of who did what, the passkeys for the sign-in, all lines and figures.** The files in `/srv/secrets`, the copies of data and our images stay. **With any other word, or none, `down` deletes the first two of these as well, and asks nothing.**
+`down`, then `up`, inside `clusters`. It takes about ten minutes, and it is the last way out. The files in `/srv/secrets`, the copies of data and our images stay.
+
+- **Comes back:** the databases, but for their last minutes. `up` brings those of Pave and of the sign-in back from their copies. Those of the apps come with one line each: [A database is lost](first-five-minutes.md#a-database-is-lost).
+- **Gone for good:** all secrets in the key services there, all lines and figures.
+- **`down --with-data` deletes the copies too.** Never type that one, unless nothing here shall ever come back.
 
 Afterwards:
 
 1. An owner makes [a new key for the App `pave`](github.md#an-app-needs-a-new-key). So do not begin without an owner.
 2. `up letters`. If it prints a public half, that goes into `letterbox/keys/` of [clusters](https://github.com/pavedroads/clusters) by a pull request, and into a new version of the command `pave`.
-3. Every team sets its secrets again, and everybody makes a new passkey for the sign-in. The passkeys for a yes stay: they lie on `approval`.
+3. `copies/back`, and then one line for each database of an app that says `NEW`.
+4. Every team sets its secrets again. The passkeys for a yes stay: they lie on `approval`.
 
 ## Before a risky change
 
@@ -99,7 +104,7 @@ Afterwards:
 
 ## Copies of data
 
-Databases and files of apps are copied into a box of their own. For seven days nobody can change or delete a copy there.
+Databases and files of apps are copied into a box of their own. For seven days nobody can change or delete a copy there. A change leaves its database after four minutes at the latest, and a whole copy is made every night. How one comes back: [A database is lost](first-five-minutes.md#a-database-is-lost).
 
 **That box lies on the same disk.** If the disk of the computer dies, the data and its copies are both gone. What is not lost: everything on GitHub.
 
@@ -143,4 +148,5 @@ On 25 December 2026:
 - The clone has no fixed place on the computer yet. The files came to `/srv/clusters` in another way until now.
 - Nobody has started the machines from a clone. The first `machine up` from there makes their containers new, so both machines restart once.
 - Kubernetes was never moved to a newer version here.
-- No copy of data leaves the computer. One copy was brought back to try it, the one of Pave's own database. The database of the sign-in has none.
+- No copy of data leaves the computer.
+- `down` and `up` with everything on it: only a single database was lost and brought back on purpose, never all of them at once.
