@@ -151,5 +151,6 @@ On 25 December 2026:
 - The whole computer was never restarted with all of this on it. So nobody has seen yet how the clusters stop and start with it.
 - No clone of the repository lies on the computer, and nobody has started the machines from one. The first `machine up` from there makes their containers new, so both machines restart once.
 - Kubernetes was never moved to a newer version here.
+- The three clusters may take 1,536 MiB more memory together than the machine has. That holds only as long as not all of them are full at once. So do not type `power sizes` before you have decided: a larger machine, or fewer versions of the apps side by side. The numbers stand at the top of [`sizes.list`](https://github.com/pavedroads/clusters/blob/main/sizes.list), and `measure` shows what is in use.
 - No copy of data leaves the computer.
 - `down` and `up` with everything on it: only a single database was lost and brought back on purpose, never all of them at once.
