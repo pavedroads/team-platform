@@ -63,13 +63,13 @@ Never switch off a rule on GitHub to get a change through. That is what a strang
 
 ## A database is lost
 
-The copies lie outside the clusters, and nobody can delete them. So take the time to read.
+The copies lie outside the clusters, and for seven days the store lets nobody delete one. So take the time to read. **Only `down --with-data` takes them all away: never type that on such a day.**
 
 1. `copies/back` inside `clusters`, with nothing behind it, says for every database whether it lives. It changes nothing.
 2. `SILENT`: it does not answer, but its disk is still there. Nothing is lost. Look why it does not start, and take no disk away.
-3. `LOST`, or `NEW` when an empty one stands in its place already: that line of the answer is what you type next. It says from which second on everything is lost. It still changes nothing.
+3. `LOST`, or `NEW` when an empty one stands in its place already: that line of the answer is what you type next. It says from when on everything is lost. It still changes nothing.
 4. The same with `now` behind it brings the database back. A small one answers after a minute, under its old name, and nobody has to point an app to it. For `NEW` it is `now instead`: that takes the empty one away first.
-5. Tell the team which minutes are lost. You lose five at most.
+5. Tell the team which minutes are lost. It is five at most, as long as the copies left until the end. If they had stopped before, it is everything since then, and an alarm has told Platform.
 
 - **It was the sign-in?** Whoever was put out in the lost minutes is in again: [put them out](people.md#in-a-hurry) once more.
 - **It was Pave's?** Its run records of the lost minutes still stand in the copy of the records. The next night Security hears that the two differ, and that is right.
