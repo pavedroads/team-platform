@@ -13,6 +13,7 @@ Settings are files in `settings/` of the repository [org](https://github.com/pav
 | the search for flaws and for leaked keys | `settings/security.yaml` |
 | when newer versions of other people's software are offered to us | `settings/dependabot.yml` |
 | how every repository is set | `settings/repository.yaml` |
+| the name of a repository | its line in `repositories.yaml`. [What goes on with the new name, and what does not](https://github.com/pavedroads/org/blob/main/docs/a-repository-gets-a-new-name.md) |
 | what the boards of the teams look like | `settings/board.yaml` |
 | the rules on `main`, on versions and on wikis | `settings/rules/` |
 | where a rule stands | `settings/rules/where.yaml`. Its comment says in which order rules go on, so that nobody is locked out |
