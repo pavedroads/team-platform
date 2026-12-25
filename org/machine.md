@@ -73,7 +73,7 @@ Inside `clusters` the program `kubectl` lies in `/srv/tools`. Your shell does no
 | `people`, lets people in and out | `k3d-platform` | `sign-in` | `people` |
 | Pave: how much of the calls a new version gets | `k3d-platform` | `pave` | `pave-releases` |
 | Pave: brings versions into the clusters | `k3d-platform` | `flux-system` | `pave-cells` |
-| Pave: answers the command and the portal. Not there yet | `k3d-platform` | `pave` | `pave-api` |
+| Pave: answers the command and the portal | `k3d-platform` | `pave` | `pave-api` |
 | the portal | `k3d-platform` | `openriti-control-plane` | `backstage` |
 | the letterbox of production, takes a secret to its app | `k3d-production` | `openbao` | `letterbox-production` |
 | the other two letterboxes | `k3d-nonprod` | `openbao` | `letterbox-development`, `letterbox-staging` |
@@ -143,4 +143,4 @@ On 25 December 2026:
 - The clone has no fixed place on the computer yet. The files came to `/srv/clusters` in another way until now.
 - Nobody has started the machines from a clone. The first `machine up` from there makes their containers new, so both machines restart once.
 - Kubernetes was never moved to a newer version here.
-- No copy of data leaves the computer. No copy was ever brought back to try it, and the database of the sign-in has none.
+- No copy of data leaves the computer. One copy was brought back to try it, the one of Pave's own database. The database of the sign-in has none.

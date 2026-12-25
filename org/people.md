@@ -88,6 +88,5 @@ Every six months each lead confirms their team, and Security this list, name by 
 On 25 December 2026:
 
 - Every door has one person, the owner. So nobody hears when a strong account is used.
-- The hourly check on people is new. None of its runs has ended well yet, and it only adds. [Is the last run green?](https://github.com/pavedroads/org/actions/workflows/people.yml) If not, an owner invites by hand too, after the pull request.
-- The approval page is being built.
+- The hourly check on people only adds. An owner puts somebody out by hand. [Its last run](https://github.com/pavedroads/org/actions/workflows/people.yml) is red until that is done, and its last lines say what is missing.
 - Nobody has gone through "Somebody comes" to the end.

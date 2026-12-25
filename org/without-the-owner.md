@@ -63,4 +63,3 @@ On 25 December 2026:
 - **The private note is not written.**
 - A copy of the approval machine's key that only two people together can open is planned. Today one person opens it.
 - Nobody has built all of this in a second organisation.
-- The five wikis have no licence yet, and these pages are in one of them. Until the owner adds one, nobody else may take them along.

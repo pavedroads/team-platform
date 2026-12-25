@@ -23,7 +23,7 @@ Perhaps. Write who would use it, how often, and how many hours it saves each tim
 Write what it is for, and who makes it. We try it, and Security says yes or no.
 
 **None of the four types fits.**
-Take `custom`. Security agrees to that line. And tell us what was missing, so that the next team does not need it.
+The type `custom` is meant for this. Our build can't make it yet, so tell us what you need first.
 
 **`large` is too small for our database.**
 Tell us how much you need. We add a bigger size, once, for everybody.
@@ -32,7 +32,6 @@ Tell us how much you need. We add a bigger size, once, for everybody.
 
 Ask in the same place. A person answers within two weeks. A flaw goes [the private way](https://github.com/pavedroads/.github/blob/main/SECURITY.md).
 
-## Not there yet
+## Where your issue goes
 
-- The command `pave`, and with it most of the answers above. [What runs today](https://pavedroads.github.io/handbook/look-up/what-runs-today/)
-- Your issue does not become a card on [our board](https://github.com/orgs/pavedroads/projects/9) by itself. Until it does, everything stands in the issue.
+It becomes a card in the Inbox of [our board](https://github.com/orgs/pavedroads/projects/9) within the hour. You don't work here? Then one of us puts it there by hand.
