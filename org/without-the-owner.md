@@ -45,7 +45,7 @@ Something is broken right now? First [The first five minutes](first-five-minutes
 
 ## What the owner's private note has to hold
 
-It lies in a place that is not on the computer and not on GitHub. Two people know where.
+It lies in a place that is not on the computer and not on GitHub. Two people know where. What of these pages is done already stands there too, and not here.
 
 - Which computer it is, where it stands, how to switch it on, and who can walk to it.
 - How to come in through SSH, and where that key lies.
@@ -59,6 +59,5 @@ It lies in a place that is not on the computer and not on GitHub. Two people kno
 On 25 December 2026:
 
 - **There is no second owner.** Every line in `strong-accounts.yaml` of [org](https://github.com/pavedroads/org) says "no second person". This is our largest risk.
-- **The private note is not written.**
-- A copy of the approval machine's key that only two people together can open is planned. Today one person opens it.
+- A copy of the approval machine's key that only two people together can open is planned.
 - Nobody has built all of this in a second organisation.
