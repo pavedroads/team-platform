@@ -24,7 +24,7 @@ Go to [The first five minutes](first-five-minutes.md).
 | know what costs money | [Costs](costs.md) |
 | know what ends next | [The calendar](calendar.md) |
 
-How a team uses the platform stands in [the handbook](https://pavedroads.dev). A link to `pavedroads.dev` does not open? Take the same path behind `https://pavedroads.github.io/handbook`.
+How a team uses the platform stands in [the handbook](https://pavedroads.github.io/handbook/). Once our domain is switched on, GitHub leads from there to `pavedroads.dev` by itself.
 
 ## Three rules of these pages
 

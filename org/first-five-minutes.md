@@ -55,9 +55,9 @@ Never switch off a rule on GitHub to get a change through. That is what a strang
 
 ## An app fails
 
-1. Something went live in the last hour: go back. One person is enough: [Go back a version](https://pavedroads.dev/do/go-back-a-version/).
-2. It harms customers, and there is no good version: [Stop something](https://pavedroads.dev/do/stop-something/).
-3. You have an alarm: its word has a page, such as [calls fail](https://pavedroads.dev/alarms/calls-fail/).
+1. Something went live in the last hour: go back. One person is enough: [Go back a version](https://pavedroads.github.io/handbook/do/go-back-a-version/).
+2. It harms customers, and there is no good version: [Stop something](https://pavedroads.github.io/handbook/do/stop-something/).
+3. You have an alarm: its word has a page, such as [calls fail](https://pavedroads.github.io/handbook/alarms/calls-fail/).
 4. All apps fail at once: it is not the app. Go to [Nothing answers](#nothing-answers).
 
 ## A key may be known
@@ -71,7 +71,7 @@ Do not wait until you are sure. Go to [the first move for each key](keys.md#a-ke
 
 | Switch | What it stops | What goes on |
 |---|---|---|
-| [Stop one app](https://pavedroads.dev/do/stop-something/) | that app | everything else |
+| [Stop one app](https://pavedroads.github.io/handbook/do/stop-something/) | that app | everything else |
 | Block one image: its line into `rules/security/blocked.yaml` in `/srv/clusters`, then `rules/up rules`. On the same day the same line goes by pull request into [`blocked.yaml`](https://github.com/pavedroads/guardrails/blob/main/blocked.yaml) and into that file of [clusters](https://github.com/pavedroads/clusters/blob/main/rules/security/blocked.yaml), or the next change takes it out again | every new start of that image | a copy that runs already |
 | Suspend the App `pave` on GitHub (an owner, in the settings of the organisation) | everything that Pave does on GitHub | production |
 | `machine compose stop approval` | every new version in production, every alarm | production |

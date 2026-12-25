@@ -1,6 +1,6 @@
 # Decisions
 
-What we chose for our own work, since when, and why. We don't rewrite a decision. A new one goes on top and names the old one. What every team follows stands [in the handbook](https://pavedroads.dev/decisions/).
+What we chose for our own work, since when, and why. We don't rewrite a decision. A new one goes on top and names the old one. What every team follows stands [in the handbook](https://pavedroads.github.io/handbook/decisions/).
 
 ## Pave asks GitHub, and GitHub never calls us
 

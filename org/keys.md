@@ -13,7 +13,7 @@ Do not wait until you are sure. The first move takes one person.
 | the account at the registrar | the owner: the same there, and see that the name is locked against a move | compare every [record](domain.md#the-records) |
 | the key of the App `pave` or `pave-approval` | an owner makes a new key on the page of the App and deletes the old one | [An App needs a new key](github.md#an-app-needs-a-new-key) |
 | the secret of the App that people sign in with | an owner makes a second one there and deletes the old one | [The App that people sign in with](sign-in.md#1-the-app-that-people-sign-in-with) |
-| a partner's key | the partner closes it | [set the new one](https://pavedroads.dev/do/set-a-secret/) |
+| a partner's key | the partner closes it | [set the new one](https://pavedroads.github.io/handbook/do/set-a-secret/) |
 | a file in `/srv/secrets` | renew it: [the table](#files-on-the-machine-clusters) | look in the logs for who used it |
 | an SSH key that opens the computer or a machine | take its line out of `authorized_keys`, in both machines and on the computer, and its file out of `~/pavedroads/keys` | look at who came in |
 | the owner's own SSH key | the same, and lock a new [copy](#the-copy-of-the-key-that-opens-the-approval-machine) with `age` for a new key | destroy the old copies |
@@ -76,7 +76,7 @@ You need this when its key is lost, or when an App needs a new key.
 
 1. In the namespace `openbao` of that cluster take away two things: the claim `data-openbao-0`, which is the disk, and the pod `openbao-0`. **Leave the StatefulSet and the Secret `openbao-unseal`.** The StatefulSet makes both again, empty. Without it `up` would say that all is well, and make nothing.
 2. In `platform`: `up pave_key`, with the new file of the App.
-3. In `nonprod` or `production`: `up planes`. Then every secret has to go in again, and nobody has a list of the values: each team [sets its own](https://pavedroads.dev/do/set-a-secret/).
+3. In `nonprod` or `production`: `up planes`. Then every secret has to go in again, and nobody has a list of the values: each team [sets its own](https://pavedroads.github.io/handbook/do/set-a-secret/).
 
 ## Files on the machine `clusters`
 
@@ -123,7 +123,7 @@ In `~/pavedroads`:
 
 ## Keys of a person
 
-- **The passkey for a yes**, at `approve.pavedroads.localhost`. Lost: [My key is gone](https://pavedroads.dev/do/my-key-is-gone/).
+- **The passkey for a yes**, at `approve.pavedroads.localhost`. Lost: [My key is gone](https://pavedroads.github.io/handbook/do/my-key-is-gone/).
 - **The passkey for the sign-in.** Lost: sign in through GitHub and make a new one.
 - **The emergency key**, for whoever is on call. It can only go back a version or stop an app.
 

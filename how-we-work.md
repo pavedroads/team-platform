@@ -39,4 +39,4 @@ Security is our buddy team, and we are theirs. We also stand in for a buddy team
 
 ## Not there yet
 
-The night run, and the figures of each month. This page is from 25 December 2026, when we were still building what they look at. [What runs today](https://pavedroads.dev/look-up/what-runs-today/)
+The night run, and the figures of each month. This page is from 25 December 2026, when we were still building what they look at. [What runs today](https://pavedroads.github.io/handbook/look-up/what-runs-today/)

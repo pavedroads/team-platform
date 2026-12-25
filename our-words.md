@@ -13,4 +13,4 @@
 | **practice app** | an app whose name begins with `practice-`. Nothing real leans on it, so you may break it |
 | **put back** | somebody changed something by hand, and a program made it again what the file says |
 
-A **permit** and a **pass** are two things, and people mix them up: see [the words of Security](https://github.com/pavedroads/team-security/blob/main/our-words.md). Words that all teams share stand in [the handbook](https://pavedroads.dev/look-up/words/).
+A **permit** and a **pass** are two things, and people mix them up: see [the words of Security](https://github.com/pavedroads/team-security/blob/main/our-words.md). Words that all teams share stand in [the handbook](https://pavedroads.github.io/handbook/look-up/words/).

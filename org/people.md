@@ -2,7 +2,7 @@
 
 Who is in stands in files, in [org](https://github.com/pavedroads/org): one for each team in `teams/`, and `accounts.yaml` with the number of each real account. Every right follows from them. Nobody clicks on GitHub: the check puts it back.
 
-How a team asks for this with Pave stands in the handbook: [Somebody joins, moves, leaves or is away](https://pavedroads.dev/do/change-who-is-in/). This page is for Platform and Security.
+How a team asks for this with Pave stands in the handbook: [Somebody joins, moves, leaves or is away](https://pavedroads.github.io/handbook/do/change-who-is-in/). This page is for Platform and Security.
 
 ## In a hurry
 
