@@ -4,7 +4,7 @@
 
 ## Pave reminds you
 
-Every morning at eight Pave reads `calendar.yaml` from `main` and opens a card for each line that is near. It lands in the Inbox of the team in `who`. Platform's cards are issues [in this repository](https://github.com/pavedroads/team-platform/issues), Security's are [in `org`](https://github.com/pavedroads/org/issues).
+Every morning at eight Pave reads `calendar.yaml` from `main` and opens a card for each line that is near. Within the hour it stands in the Inbox of the team in `who`. Platform's cards are issues [in this repository](https://github.com/pavedroads/team-platform/issues), Security's are [in `org`](https://github.com/pavedroads/org/issues).
 
 | When | What comes |
 |---|---|
@@ -49,5 +49,7 @@ cert-manager 1.19 and External Secrets 2.0 get no mends any more. We run them be
 A short name, then `what`, `day`, `who` (`platform` or `security`), `page`, and `source`: where the day comes from. Add `every` when it comes back, such as `2 weeks`, `1 month` or `1 year`.
 
 ## Not there yet
+
+The first two cards came on 25 December 2026. No day has passed yet, so only a test has seen a late one.
 
 Nobody checks this file when it changes. When Pave can't read a line, only its own log names that line, and no card comes for it. All the others still have theirs. So look twice at a line that you change: `day` is written as `2027-01-20`, and a `what` with a colon in it stands between quotes.
