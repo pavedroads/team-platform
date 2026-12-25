@@ -17,6 +17,7 @@ You typed `machine down` before? Then everything stays off until you type `machi
 `machine up` ends after 20 seconds and says "ready". That means the machines, not yet the pages: customers can pay after about two minutes, and every program runs after about four. Until then a page says "Not there right now". Then go through "Is it well?" above.
 
 - Fewer than seven are up: `machine up`. It is safe to repeat, and leaves alone what is well.
+- `check` is good, but one program has a copy fewer than it should: wait. Kubernetes wanted to make that copy before Kyverno was up, was refused, and asks again, later each time. On 25 December 2026 it was the second copy of the door for staff, and it came after 13 minutes. The first one serves meanwhile.
 - All are up, but no page opens: `power on` inside `clusters`. The clusters are up, but the names inside them are broken until this has run. **It first stops all three clusters, production too, for some minutes.** The machine does this by itself after each start, so you need it only when that did not work.
 
 ## Before you restart the computer
@@ -150,7 +151,7 @@ What is out of its maker's care stands in [the calendar](calendar.md).
 
 On 25 December 2026:
 
-- The whole computer was never restarted with all of this on it. What was tried: `machine down` and `machine up` for everything, and `machine restart` for each machine alone. All came back by itself.
+- The whole computer was never restarted with all of this on it. What was tried: `machine down` and `machine up` for everything, and `machine restart` for each machine alone. After the first restart the second node of production was too full: everything from the first one had moved there while production switched off, and three programs of the figures started again and again. We moved twelve programs back by hand. Now both nodes take nothing new while they switch off. Since then all came back by itself, four times.
 - No clone of the repository lies on the computer, and nobody has started the machines from one. The first `machine up` from there makes their containers new, so both machines restart once.
 - Kubernetes was never moved to a newer version here.
 - The three clusters may take 1,536 MiB more memory together than the machine has. That holds only as long as not all of them are full at once. The line `shared` in [`sizes.list`](https://github.com/pavedroads/clusters/blob/main/sizes.list) says so, and `measure` shows what is in use. More room means a larger machine, or fewer versions of the apps side by side.
