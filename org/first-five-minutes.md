@@ -12,6 +12,7 @@ A link to `pavedroads.dev` does not open? Take the same path behind `https://pav
 | The pages open, but the sign-in does not work | [Nobody can sign in](#nobody-can-sign-in) |
 | `pave` and the portal do not answer | [Pave is silent](#pave-is-silent) |
 | People say yes, and nothing happens | [No yes goes through](#no-yes-goes-through) |
+| Some apps of production wait or fail, and others are well | [One node of production is gone](#one-node-of-production-is-gone) |
 | One app does worse than before | [An app fails](#an-app-fails) |
 | A database is gone, or an app has forgotten everything | [A database is lost](#a-database-is-lost) |
 | A key, a password or a laptop is gone | [A key may be known](#a-key-may-be-known) |
@@ -53,6 +54,16 @@ The page for a yes still works. Everything that waited goes on when Pave is back
 **While the approval machine is down, one alarm rings and no other:** [Nobody looks from outside](https://pavedroads.github.io/handbook/alarms/nobody-looks/), after an hour and a half at the latest. A small program on GitHub opens it, and Pave starts that program each hour. So somebody has to look at the figures in the portal every hour.
 
 Never switch off a rule on GitHub to get a change through. That is what a stranger would ask you to do.
+
+## One node of production is gone
+
+Production stands on two nodes. Each app has copies on both, and each database stands on one of them. On 25 December 2026 we switched one off for eight minutes, and nobody could finish a payment for ten: [what happened, minute by minute](https://pavedroads.github.io/handbook/understand/when-something-is-down/#one-machine-of-production).
+
+1. Inside `clusters`, Docker's list of containers has to name `k3d-production-server-0` and `k3d-production-agent-0`, both with "Up".
+2. One is missing? **Start it within five minutes.** After that Kubernetes moves its programs to the other node. That one has no room for them, and then almost nothing answers. The program `k3d` in `/srv/tools` starts it, with its words `cluster start` and the name `production`. `power on` would stop all three clusters first.
+3. The five minutes are over? Start it all the same. On that day the payments that had waited went through after two minutes, and all was well after four and a half.
+4. **Never give the other node more memory with Docker alone.** Kubernetes goes on counting with the old number, and sends more programs away. We did it, and took it back.
+5. Both are up again? Look where the copies of the apps stand. All copies of one app can be on the same node now. When one copy after the other starts anew, they stand on both again. No script in `clusters` does that yet.
 
 ## An app fails
 
@@ -114,7 +125,8 @@ For the hour in which Pave or GitHub is down. Somebody from Platform does it ins
 
 On 25 December 2026:
 
-- Nobody has followed this page in earnest, but for "A database is lost": that was done three times with a database made for it. What the page says about "goes on" is how it is built. Each part has to be broken on purpose once: see [The calendar](calendar.md).
+- Nobody has followed this page in earnest, but for "A database is lost": that was done three times with a database made for it. Pave, its database, the platform cluster, GitHub, our store of images, staging, the approval machine and one node of production were each away once, for ten minutes at most, and [the handbook says what went on](https://pavedroads.github.io/handbook/understand/when-something-is-down/#what-we-have-seen). Scripts made for that day stopped them and started them again, not somebody with this page. The next time somebody follows the page meanwhile: [the calendar](calendar.md) has a day for it.
+- When one node of production is gone, the other one has no room for its programs. Kubernetes has to be told how much memory a node needs for itself. That is not done yet.
 - Nobody has the emergency key. The door for it stands, and a practice app went back through it in two seconds, with a key made for the test.
 - A new version without Pave has no way yet.
 - An image was blocked by hand in all three clusters and freed again, with a number that no image has. Nobody has done it with GitHub really down.
