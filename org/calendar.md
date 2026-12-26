@@ -4,7 +4,7 @@
 
 ## Pave reminds you
 
-Every morning at eight Pave reads `calendar.yaml` from `main` and opens a card for each line that is near. Within the hour it stands in the Inbox of the team in `who`. Platform's cards are issues [in this repository](https://github.com/pavedroads/team-platform/issues), Security's are [in `org`](https://github.com/pavedroads/org/issues).
+Every morning at eight Pave reads `calendar.yaml` from `main` and opens a card for each line that is near. Within the hour it stands in the Inbox of the team in `who`. Platform's cards are issues [in this repository](https://github.com/pavedroads/team-platform/issues), Security's are [in `company-org`](https://github.com/pavedroads/company-org/issues).
 
 | When | What comes |
 |---|---|
@@ -14,7 +14,7 @@ Every morning at eight Pave reads `calendar.yaml` from `main` and opens a card f
 
 The same line with the same day never gives a second card. A new day gives a new one.
 
-**A card calls nobody.** GitHub tells you of it only when you watch the repository: press "Watch" once in [team-platform](https://github.com/pavedroads/team-platform), and once in [org](https://github.com/pavedroads/org).
+**A card calls nobody.** GitHub tells you of it only when you watch the repository: press "Watch" once in [team-platform](https://github.com/pavedroads/team-platform), and once in [company-org](https://github.com/pavedroads/company-org).
 
 ## Something is due
 

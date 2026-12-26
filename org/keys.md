@@ -13,7 +13,7 @@ Do not wait until you are sure. The first move takes one person.
 | the account at the registrar | the owner: the same there, and see that the name is locked against a move | compare every [record](domain.md#the-records) |
 | the key of the App `pave` or `pave-approval` | an owner makes a new key on the page of the App and deletes the old one | [An App needs a new key](github.md#an-app-needs-a-new-key) |
 | the secret of the App that people sign in with | an owner makes a second one there and deletes the old one | [The App that people sign in with](sign-in.md#1-the-app-that-people-sign-in-with) |
-| a partner's key | the partner closes it | [set the new one](https://pavedroads.github.io/handbook/do/set-a-secret/) |
+| a partner's key | the partner closes it | [set the new one](https://pavedroads.github.io/company-handbook/do/set-a-secret/) |
 | a file in `/srv/secrets` | renew it: [the table](#files-on-the-machine-clusters) | look in the logs for who used it |
 | an SSH key that opens the computer or a machine | take its line out of `authorized_keys`, in both machines and on the computer, and its file out of `~/pavedroads/keys` | look at who came in |
 | the owner's own SSH key | the same, and lock a new [copy](#the-copy-of-the-key-that-opens-the-approval-machine) with `age` for a new key | destroy the old copies |
@@ -76,7 +76,7 @@ You need this when its key is lost, or when an App needs a new key.
 
 1. In the namespace `openbao` of that cluster take away two things: the claim `data-openbao-0`, which is the disk, and the pod `openbao-0`. **Leave the StatefulSet and the Secret `openbao-unseal`.** The StatefulSet makes both again, empty. Without it `up` would say that all is well, and make nothing.
 2. In `platform`: `up pave_key`, with the new file of the App.
-3. In `nonprod` or `production`: `up planes`. Then every secret has to go in again, and nobody has a list of the values: each team [sets its own](https://pavedroads.github.io/handbook/do/set-a-secret/).
+3. In `nonprod` or `production`: `up planes`. Then every secret has to go in again, and nobody has a list of the values: each team [sets its own](https://pavedroads.github.io/company-handbook/do/set-a-secret/).
 
 ## Files on the machine `clusters`
 
@@ -88,7 +88,7 @@ All in `/srv/secrets`. Only the user `demo` reads them. To renew one: take the f
 | `store/approval.password` | adds permits to the signed store | `up images signed_store`. Then `approval/up store` on the approval machine, from [security-guardrails](https://github.com/pavedroads/security-guardrails/blob/main/approval/up). It takes by standard input the password, a new line, and `store/ca.crt` |
 | `store/ca.key`, `store/tls.key` | the certificate of that store | [Certificates](certificates.md#our-store-of-signed-images) |
 | `openbao-CLUSTER.key` | the key service of a cluster | never alone, see above |
-| `pave/news.pem` | what [org](https://github.com/pavedroads/org) locks for Pave: who was in a team without a line, and each night a copy of the boards | `up programs`. It prints a new public half: that goes into `settings/pave.pub` of `org` |
+| `pave/news.pem` | what [company-org](https://github.com/pavedroads/company-org) locks for Pave: who was in a team without a line, and each night a copy of the boards | `up programs`. It prints a new public half: that goes into `settings/pave.pub` of `company-org` |
 | `agents/model-headers` | what the maker of a language model wants with each call of our agents, its key too. Empty today: a stand-in answers | `agents/up key`. [All steps](https://github.com/pavedroads/platform-clusters/blob/main/agents/when-there-is-a-key.md) |
 | `files/` | the box with files and copies of data. `admin` reads all of it, each `copies-` account only adds | take the whole folder and the container `files` away, then `up files`. The new `copies-` values also go on the shelf `platform/copies`, with `put-secret` |
 | `opensearch-admin`, `internal_users.yml` | every line that a program wrote. The second file is made from the first | no way is worked out yet |
@@ -129,7 +129,7 @@ In `~/pavedroads`:
 
 ## Keys of a person
 
-- **The passkey for a yes**, at `approve.pavedroads.localhost`. Lost: [My key is gone](https://pavedroads.github.io/handbook/do/my-key-is-gone/).
+- **The passkey for a yes**, at `approve.pavedroads.localhost`. Lost: [My key is gone](https://pavedroads.github.io/company-handbook/do/my-key-is-gone/).
 - **The passkey for the sign-in.** Lost: sign in through GitHub and make a new one.
 - **The emergency key**, for whoever is on call. It can only go back a version or stop an app.
 

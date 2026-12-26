@@ -4,7 +4,7 @@ Production is built to go on without Pave, without GitHub and without the sign-i
 
 Tell a second person in one sentence what you see. If nobody answers, go on alone: to stop something, or to go back, one person is enough.
 
-A link to `pavedroads.dev` does not open? Take the same path behind `https://pavedroads.github.io/handbook`.
+A link to `pavedroads.dev` does not open? Take the same path behind `https://pavedroads.github.io/company-handbook`.
 
 | What you see | Go to |
 |---|---|
@@ -40,7 +40,7 @@ While this lasts nobody can say yes either. Production goes on.
 
 1. Look at [GitHub's own status](https://www.githubstatus.com). Without GitHub no new version goes out: wait.
 2. `check` inside `clusters`. Then [start Pave's programs again](machine.md#talk-to-a-cluster): in `pave` and, for the one that brings versions to the clusters, in `flux-system`.
-3. An app has to go back now, or to stop: open `http://by-hand.production.pavedroads.localhost:7080` and touch your emergency key. [How it goes](https://pavedroads.github.io/handbook/do/go-back-by-hand/). **On 25 December 2026 no real person has such a key yet.** Without one, wait for Pave. It harms customers, and you can't wait? Then two things are left. The first: [block its image](#a-stranger-is-inside), and take its pods in production away, so that no new one starts. Nobody has tried that with a real app. The last one is `power off` inside `clusters`: it stops all of production.
+3. An app has to go back now, or to stop: open `http://by-hand.production.pavedroads.localhost:7080` and touch your emergency key. [How it goes](https://pavedroads.github.io/company-handbook/do/go-back-by-hand/). **On 25 December 2026 no real person has such a key yet.** Without one, wait for Pave. It harms customers, and you can't wait? Then two things are left. The first: [block its image](#a-stranger-is-inside), and take its pods in production away, so that no new one starts. Nobody has tried that with a real app. The last one is `power off` inside `clusters`: it stops all of production.
 4. A new version has to go out now: **not there yet either.** It waits for Pave.
 
 The page for a yes still works. Everything that waited goes on when Pave is back.
@@ -51,13 +51,13 @@ The page for a yes still works. Everything that waited goes on when Pave is back
 2. Open `http://approve.pavedroads.localhost:7080`. If it does not open, read the console: `machine compose logs approval`. "Waiting for the key" means: `machine key take`, and [the copy of its key](keys.md#the-copy-of-the-key-that-opens-the-approval-machine).
 3. The page opens, but the check `approval` on GitHub stays open: see [An App of ours does not work](github.md#an-app-of-ours-does-not-work).
 
-**While the approval machine is down, one alarm rings and no other:** [Nobody looks from outside](https://pavedroads.github.io/handbook/alarms/nobody-looks/), after an hour and a half at the latest. A small program on GitHub opens it, and Pave starts that program each hour. So somebody has to look at the figures in the portal every hour.
+**While the approval machine is down, one alarm rings and no other:** [Nobody looks from outside](https://pavedroads.github.io/company-handbook/alarms/nobody-looks/), after an hour and a half at the latest. A small program on GitHub opens it, and Pave starts that program each hour. So somebody has to look at the figures in the portal every hour.
 
 Never switch off a rule on GitHub to get a change through. That is what a stranger would ask you to do.
 
 ## One node of production is gone
 
-Production stands on two nodes. Each app has copies on both, and each database stands on one of them. On 25 December 2026 we switched one off for eight minutes, and nobody could finish a payment for ten: [what happened, minute by minute](https://pavedroads.github.io/handbook/understand/when-something-is-down/#one-machine-of-production).
+Production stands on two nodes. Each app has copies on both, and each database stands on one of them. On 25 December 2026 we switched one off for eight minutes, and nobody could finish a payment for ten: [what happened, minute by minute](https://pavedroads.github.io/company-handbook/understand/when-something-is-down/#one-machine-of-production).
 
 1. Inside `clusters`, Docker's list of containers has to name `k3d-production-server-0` and `k3d-production-agent-0`, both with "Up".
 2. One is missing? **Start it within five minutes.** After that Kubernetes moves its programs to the other node. That one has no room for them, and then almost nothing answers. The program `k3d` in `/srv/tools` starts it, with its words `cluster start` and the name `production`. `power on` would stop all three clusters first.
@@ -67,9 +67,9 @@ Production stands on two nodes. Each app has copies on both, and each database s
 
 ## An app fails
 
-1. Something went live in the last hour: go back. One person is enough: [Go back a version](https://pavedroads.github.io/handbook/do/go-back-a-version/).
-2. It harms customers, and there is no good version: [Stop something](https://pavedroads.github.io/handbook/do/stop-something/).
-3. You have an alarm: its word has a page, such as [calls fail](https://pavedroads.github.io/handbook/alarms/calls-fail/).
+1. Something went live in the last hour: go back. One person is enough: [Go back a version](https://pavedroads.github.io/company-handbook/do/go-back-a-version/).
+2. It harms customers, and there is no good version: [Stop something](https://pavedroads.github.io/company-handbook/do/stop-something/).
+3. You have an alarm: its word has a page, such as [calls fail](https://pavedroads.github.io/company-handbook/alarms/calls-fail/).
 4. All apps fail at once: it is not the app. Go to [Nothing answers](#nothing-answers).
 
 ## A database is lost
@@ -98,7 +98,7 @@ Do not wait until you are sure. Go to [the first move for each key](keys.md#a-ke
 
 | Switch | What it stops | What goes on |
 |---|---|---|
-| [Stop one app](https://pavedroads.github.io/handbook/do/stop-something/) | that app | everything else |
+| [Stop one app](https://pavedroads.github.io/company-handbook/do/stop-something/) | that app | everything else |
 | Block one image: one person of Security, on [the page for a bad hour](http://approve.pavedroads.localhost:7080/hurry/block). The clusters hear of it from `main` of [`blocked.yaml`](https://github.com/pavedroads/security-guardrails/blob/main/blocked.yaml), within five minutes. Pave or GitHub is down? See [below](#block-an-image-by-hand) | every new start of that image | a copy that runs already |
 | Suspend the App `pave` on GitHub (an owner, in the settings of the organisation) | everything that Pave does on GitHub | production |
 | `machine compose stop approval` | every new version in production, every alarm | production |
@@ -125,7 +125,7 @@ For the hour in which Pave or GitHub is down. Somebody from Platform does it ins
 
 On 25 December 2026:
 
-- Nobody has followed this page in earnest, but for "A database is lost": that was done three times with a database made for it. Pave, its database, the platform cluster, GitHub, our store of images, staging, the approval machine and one node of production were each away once, for ten minutes at most, and [the handbook says what went on](https://pavedroads.github.io/handbook/understand/when-something-is-down/#what-we-have-seen). Scripts made for that day stopped them and started them again, not somebody with this page. The next time somebody follows the page meanwhile: [the calendar](calendar.md) has a day for it.
+- Nobody has followed this page in earnest, but for "A database is lost": that was done three times with a database made for it. Pave, its database, the platform cluster, GitHub, our store of images, staging, the approval machine and one node of production were each away once, for ten minutes at most, and [the handbook says what went on](https://pavedroads.github.io/company-handbook/understand/when-something-is-down/#what-we-have-seen). Scripts made for that day stopped them and started them again, not somebody with this page. The next time somebody follows the page meanwhile: [the calendar](calendar.md) has a day for it.
 - When one node of production is gone, the other one has no room for its programs. Kubernetes has to be told how much memory a node needs for itself. That is not done yet.
 - Nobody has the emergency key. The door for it stands, and a practice app went back through it in two seconds, with a key made for the test.
 - A new version without Pave has no way yet.

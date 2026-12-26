@@ -1,6 +1,6 @@
 # The sign-in
 
-People sign in with their GitHub account. Our own sign-in, Keycloak, runs in the cluster `platform`, namespace `sign-in`. The program `people` beside it reads [org](https://github.com/pavedroads/org) every 30 seconds and lets in who stands there.
+People sign in with their GitHub account. Our own sign-in, Keycloak, runs in the cluster `platform`, namespace `sign-in`. The program `people` beside it reads [company-org](https://github.com/pavedroads/company-org) every 30 seconds and lets in who stands there.
 
 Its files are in [`sign-in/`](https://github.com/pavedroads/platform-clusters/tree/main/sign-in) of `platform-clusters`.
 

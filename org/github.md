@@ -4,16 +4,16 @@ The organisation is [pavedroads](https://github.com/pavedroads), on the plan Fre
 
 ## Change a setting
 
-Settings are files in `settings/` of the repository [org](https://github.com/pavedroads/org). Open a pull request there. After the merge a program sets it on GitHub, and once an hour it puts back what somebody clicked. [Is its last run green?](https://github.com/pavedroads/org/actions/workflows/settings.yml) If not, [read why](https://github.com/pavedroads/org/blob/main/docs/a-setting-has-to-change.md). Until it is, an owner sets it by hand as well, exactly as the file says.
+Settings are files in `settings/` of the repository [company-org](https://github.com/pavedroads/company-org). Open a pull request there. After the merge a program sets it on GitHub, and once an hour it puts back what somebody clicked. [Is its last run green?](https://github.com/pavedroads/company-org/actions/workflows/settings.yml) If not, [read why](https://github.com/pavedroads/company-org/blob/main/docs/a-setting-has-to-change.md). Until it is, an owner sets it by hand as well, exactly as the file says.
 
-| You want to change | File in `org` |
+| You want to change | File in `company-org` |
 |---|---|
 | a setting of the whole organisation | `settings/organization.yaml` |
 | what workflows may do | `settings/actions.yaml` |
 | the search for flaws and for leaked keys | `settings/security.yaml` |
 | when newer versions of other people's software are offered to us | `settings/dependabot.yml` |
 | how every repository is set | `settings/repository.yaml` |
-| the name of a repository | its line in `repositories.yaml`. [What goes on with the new name, and what does not](https://github.com/pavedroads/org/blob/main/docs/a-repository-gets-a-new-name.md) |
+| the name of a repository | its line in `repositories.yaml`. [What goes on with the new name, and what does not](https://github.com/pavedroads/company-org/blob/main/docs/a-repository-gets-a-new-name.md) |
 | what the boards of the teams look like | `settings/board.yaml` |
 | the rules on `main`, on versions and on wikis | `settings/rules/` |
 | where a rule stands | `settings/rules/where.yaml`. Its comment says in which order rules go on, so that nobody is locked out |
@@ -59,8 +59,8 @@ On GitHub their names begin with `pavedroads-`.
 |---|---|---|
 | `pave` | write code, pull requests, workflows, issues and deployments. Read checks, runs and proofs | a key. It lies in the key service of the cluster `platform` |
 | `pave-approval` | write checks and issues. Read code, pull requests and proofs | a key. It lies in the key service of the approval machine |
-| `org-admin` | write members, repositories, pages and boards | no key. Trusts `people.yml` on `main` of `org`, started by a push, by the clock or by Pave |
-| `org-settings` | write the settings of the organisation and of repositories. See which personal tokens are let in | no key. Trusts `settings.yml` on `main` of `org`, started by a push, by the clock or by Pave |
+| `org-admin` | write members, repositories, pages and boards | no key. Trusts `people.yml` on `main` of `company-org`, started by a push, by the clock or by Pave |
+| `org-settings` | write the settings of the organisation and of repositories. See which personal tokens are let in | no key. Trusts `settings.yml` on `main` of `company-org`, started by a push, by the clock or by Pave |
 | `porthos` | read code, write issues and proofs, in `security-scanning` and `security-scanning-results` only | no key. Trusts `look.yml` on `main` of `security-scanning`, started by the clock or by Pave. People also sign in through this App |
 
 Never give an App one more right to make an error go away. A new right is a change in `settings/apps.yaml`, and Security agrees to it.
@@ -95,7 +95,7 @@ It is a [public preview](https://docs.github.com/en/actions/how-tos/secure-your-
 
 On 25 December 2026:
 
-- The hourly check of [settings](https://github.com/pavedroads/org/actions/workflows/settings.yml) ends well. The one of [people](https://github.com/pavedroads/org/actions/workflows/people.yml) ends red until an owner has done by hand what its last lines name.
+- The hourly check of [settings](https://github.com/pavedroads/company-org/actions/workflows/settings.yml) ends well. The one of [people](https://github.com/pavedroads/company-org/actions/workflows/people.yml) ends red until an owner has done by hand what its last lines name.
 - The check on people only adds. An owner takes somebody out by hand.
 - The rules on `main` stand in every public repository of ours. The check `approval` is needed for a merge in the five apps, in each new app and in `platform-deployments`. In the others it shows and waits, and GitHub merges without it: a yes there needs a real person with a passkey, and nobody has one.
 - The rule for versions is missing in our seven tools: `platform-agents`, `platform-archetypes`, `platform-cli`, `platform-clusters`, `platform-workflows`, `security-guardrails` and `security-scanning`. Each has its first version since 26 December 2026, and a person made it. A tool gets the rule once Pave has brought out a version of it with `pave release promote`. That needs the yes of a real person with a passkey, and nobody has one.

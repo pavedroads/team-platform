@@ -49,16 +49,16 @@ GoDaddy writes the bare name as `@`.
 
 1. GitHub, settings of the organisation, **Pages**, "Add a domain". Write the TXT record that it shows. Wait up to a day, then "Continue verifying" and "Verify".
 2. GitHub, settings of the organisation, **Verified and approved domains**, "Add a domain". Again one TXT record, again "Verify". This can take three days.
-3. GitHub, settings of the repository `handbook`, **Pages**, custom domain: `pavedroads.dev`.
+3. GitHub, settings of the repository `company-handbook`, **Pages**, custom domain: `pavedroads.dev`.
 4. At GoDaddy, take away the records that GoDaddy made for the bare name and for `www`. With them GitHub may get no certificate.
 5. Write all other records of the table.
-6. Wait up to a day. Then tick "Enforce HTTPS" in the settings of `handbook`.
+6. Wait up to a day. Then tick "Enforce HTTPS" in the settings of `company-handbook`.
 
 You are done when `https://pavedroads.dev` and `https://www.pavedroads.dev` both show the handbook.
 
 ## Never
 
-- Never take away the first proof, and never the domain in the settings of `handbook` while the address records stand.
+- Never take away the first proof, and never the domain in the settings of `company-handbook` while the address records stand.
 - Never write a record for all names (`*`). GitHub [warns](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages): with it a stranger can take a name of ours, proof or not.
 - Never let the running demo answer at `pavedroads.dev`. The site is public, the demo is not.
 
@@ -71,4 +71,4 @@ Today the demo answers at `pavedroads.localhost:7080`, and only through [the doo
 
 ## Not there yet
 
-On 25 December 2026 **none of these records is set**. The name still leads to GoDaddy's own addresses. Until that changes, the address of the handbook is `https://pavedroads.github.io/handbook`.
+On 25 December 2026 **none of these records is set**. The name still leads to GoDaddy's own addresses. Until that changes, the address of the handbook is `https://pavedroads.github.io/company-handbook`.

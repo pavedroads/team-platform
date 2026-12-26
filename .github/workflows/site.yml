@@ -1,4 +1,4 @@
-# A page has changed, so this run leaves a request for a new build of the site (specs, pave-api). Pave finds it and starts the build.
+# A page has changed, so this run leaves a request for a new build of the site (company-specs, pave-api). Pave finds it and starts the build.
 # Without Pave the change is on the site within the hour.
 name: site
 on:

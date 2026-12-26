@@ -16,12 +16,12 @@ kyverno-release:
   page: machine.md
   source: https://github.com/kyverno/kyverno/releases
 rota:
-  what: The last week on the list begins. Without a new line the same two stay on call for ever. Write the next weeks into rota.yaml of org
+  what: The last week on the list begins. Without a new line the same two stay on call for ever. Write the next weeks into rota.yaml of company-org
   day: 2027-01-11
   every: 3 months
   who: platform
   page: people.md
-  source: https://github.com/pavedroads/org
+  source: https://github.com/pavedroads/company-org
 second-owner:
   what: Is there a second owner, and the private note of the first
   day: 2027-01-25
