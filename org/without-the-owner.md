@@ -58,6 +58,6 @@ It lies in a place that is not on the computer and not on GitHub. Two people kno
 
 On 25 December 2026:
 
-- **There is no second owner.** Every line in `strong-accounts.yaml` of [org](https://github.com/pavedroads/org) says "no second person". This is our largest risk.
+- **There is no second owner.** Every line in `strong-accounts.yaml` of [company-org](https://github.com/pavedroads/company-org) says "no second person". This is our largest risk.
 - A copy of the approval machine's key that only two people together can open is planned.
 - Nobody has built all of this in a second organisation.

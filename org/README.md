@@ -25,7 +25,7 @@ Go to [The first five minutes](first-five-minutes.md).
 | know what ends next | [The calendar](calendar.md) |
 | give our agents a real model instead of the stand-in | [When there is a key for a model](https://github.com/pavedroads/platform-clusters/blob/main/agents/when-there-is-a-key.md) |
 
-How a team uses the platform stands in [the handbook](https://pavedroads.github.io/handbook/). Once our domain is switched on, GitHub leads from there to `pavedroads.dev` by itself.
+How a team uses the platform stands in [the handbook](https://pavedroads.github.io/company-handbook/). Once our domain is switched on, GitHub leads from there to `pavedroads.dev` by itself.
 
 ## Three rules of these pages
 

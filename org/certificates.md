@@ -17,7 +17,7 @@ The pages of the demo are plain HTTP at `pavedroads.localhost`. They have no cer
 ## The site shows a warning
 
 1. Is the record for `letsencrypt.org` still there, and is no other address record beside ours? See [The domain](domain.md#the-records).
-2. Settings of the repository `handbook`, Pages: take the domain out, and write it in again at once. GitHub then asks for a new certificate. This is GitHub's [own advice](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https).
+2. Settings of the repository `company-handbook`, Pages: take the domain out, and write it in again at once. GitHub then asks for a new certificate. This is GitHub's [own advice](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https).
 
 Names that end in `.dev` never open without a certificate. So there is no way around it.
 
