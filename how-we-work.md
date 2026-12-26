@@ -16,7 +16,7 @@
 ## What we care about
 
 - **You should not need us.** A question that comes twice is a mistake in a page or in a command. We mend that, and not only answer you.
-- **The easy way is the safe way.** Whoever takes every default is never refused.
+- **The easy way is the safe way.** A new app that keeps every default breaks no rule.
 - **A no has to help.** It says whose turn it is, and what to do now.
 - **We drive on our own roads.** A new version of `pave` needs two people, like yours.
 

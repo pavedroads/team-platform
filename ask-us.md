@@ -1,6 +1,6 @@
 # Ask us
 
-**Pave says that it failed?** You see exit code 9, and a number that begins with INC. It is not you, and we know already. Run the same command again later. It goes on where it stopped. No number in the answer? Then we don't know it yet, so [tell us](https://github.com/pavedroads/team-platform/issues/new/choose). [What still works meanwhile](https://pavedroads.github.io/company-handbook/no/our-turn/)
+**Pave says that it failed?** You see exit code 9. It is not you. Run the same command again later. It goes on where it stopped. Still the same, and no alarm on [this list](https://github.com/search?q=org%3Apavedroads+is%3Aissue+is%3Aopen+label%3Aalarm&type=issues)? Then we don't know it yet, so [tell us](https://github.com/pavedroads/team-platform/issues/new/choose). [What still works meanwhile](https://pavedroads.github.io/company-handbook/no/our-turn/)
 
 **A page of the handbook did not work?** Use "This did not work" on that page. A colleague has our answer within one working hour.
 
