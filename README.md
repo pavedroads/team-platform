@@ -4,6 +4,10 @@ We build the roads that the other teams drive on: the command `pave`, the paths,
 
 The people, the companies and the incidents on these pages are invented.
 
+![A team starts an app, reads its logs, goes back, puts a version live and looks inside production without asking Platform. It tells Platform when Pave failed or a page did not work. It asks Platform for an image that is not on the list, a bigger size, another type or a new path.](docs/drawings/do-you-need-us.png)
+
+*Its source is [do-you-need-us.drawio](docs/drawings/do-you-need-us.drawio), and [this is how to change it](https://pavedroads.github.io/company-handbook/do/change-a-drawing/).*
+
 | You are here because | Go to |
 |---|---|
 | Pave says no, or says that it failed | [When Pave says no](https://pavedroads.github.io/company-handbook/no/) |
@@ -18,6 +22,10 @@ The people, the companies and the incidents on these pages are invented.
 <!-- pave:card:end -->
 
 ## More about us
+
+![A team reads company-handbook and types pave, which lives in platform-cli. The repository of its app calls the shared build in platform-workflows. Behind them stand agents, what new apps are made from, signed images, the list of what should run, and the clusters. Everybody leans on company-specs and .github.](docs/drawings/our-repositories.png)
+
+*Its source is [our-repositories.drawio](docs/drawings/our-repositories.drawio), and [this is how to change it](https://pavedroads.github.io/company-handbook/do/change-a-drawing/).*
 
 - [How we work](how-we-work.md): what comes first, and what we say no to
 - [Decisions](decisions.md): what we chose, and why

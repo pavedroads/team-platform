@@ -32,6 +32,7 @@
 - The clusters: non-production first. Production follows after 30 healthy minutes.
 - The shared build: two people read it who did not write it, and one of them is from Security. Every app stands on it.
 - A new path: two teams finish it without our help. Only then it opens for everybody.
+- A new repository of ours: it is on [the drawing of our repositories](README.md#more-about-us) before it has its first release.
 
 ## Who reads for whom
 

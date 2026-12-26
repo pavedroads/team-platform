@@ -10,6 +10,8 @@ Write what you want to reach. Paste the command and its answer. Look first that 
 
 ## What others have asked
 
+[The drawing on our front page](README.md) says the same in short. Whoever writes a new answer here looks there too.
+
 **Can you put our app live?**
 No, and you don't need us. An approver of your team can. [Ship a change](https://pavedroads.github.io/company-handbook/paths/ship-a-change/)
 
