@@ -4,7 +4,7 @@ We build the roads that the other teams drive on: the command `pave`, the paths,
 
 The people, the companies and the incidents on these pages are invented.
 
-![A team starts an app, reads its logs, goes back, puts a version live and looks inside production without asking Platform. It tells Platform when Pave failed or a page did not work. It asks Platform for an image that is not on the list, a bigger size, another type or a new path.](docs/drawings/do-you-need-us.png)
+![A team starts an app, reads its logs, goes back, puts a version live and looks inside production without asking Platform. It tells Platform when Pave failed or a page did not work. It asks Platform for an image that is not on the list, a size above large, another type or a new path.](docs/drawings/do-you-need-us.png)
 
 *Its source is [do-you-need-us.drawio](docs/drawings/do-you-need-us.drawio), and [this is how to change it](https://pavedroads.github.io/company-handbook/do/change-a-drawing/).*
 
