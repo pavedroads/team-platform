@@ -11,7 +11,8 @@ Its files are in [`sign-in/`](https://github.com/pavedroads/platform-clusters/tr
 | GitHub itself is down | wait |
 | [the test page](#is-keycloak-well) does not open | `check` inside `clusters`. Then `sign-in/up`: it is safe to repeat |
 | GitHub says that the address does not fit | the callback address in the App is wrong, see [1](#1-the-app-that-people-sign-in-with) |
-| the sign-in comes back from GitHub with an error | the secret of the App is wrong or gone, see [1](#1-the-app-that-people-sign-in-with) |
+| the sign-in comes back from GitHub with an error | the secret of the App is wrong or gone, or its number and its secret belong to two Apps, see [1](#1-the-app-that-people-sign-in-with) |
+| "Your GitHub account is known now, and nothing is open yet" | the sign-in is well. This account has no line in `company-org`, see [People](people.md#somebody-can-not-come-in) |
 | "HTTPS required" | in the realm file, `sslRequired` has to be `none`. We come in through SSH |
 | `people` prints `HELD` | many would go at once, so it took nobody out. See [People](people.md#somebody-goes) |
 | the password of an invented person is right, and does not work | five wrong tries lock for a minute. Wait |
@@ -24,17 +25,20 @@ Open `http://login.pavedroads.localhost:7080/realms/pavedroads/.well-known/openi
 
 ## 1. The App that people sign in with
 
-Today that is `porthos`, later [`sign-in`](github.md#the-sixth-app-waits-for-a-yes).
+That is [`sign-in`](github.md#our-six-apps). It is there for nothing else. Anybody on GitHub can prove to it who they are, and our own sign-in then lets in only who stands in our files.
 
 - Its callback address has to be exactly `http://login.pavedroads.localhost:7080/realms/pavedroads/broker/github/endpoint`.
-- It never gets more rights, and "Device flow" stays off.
+- It has no right at all, and never gets one. Its tokens end after eight hours ("Optional features"), and "Device flow" stays off.
+- It stays public on GitHub. A private App lets in only members of the organisation, and then nobody new could sign in.
+- Its client number lies in `/srv/secrets/sign-in/github-client-id` on `clusters`, beside its secret.
 
-A new client secret:
+A new client secret, or another App:
 
-1. An owner makes a second one on the page of the App.
-2. It goes into `/srv/secrets/sign-in/github-client-secret` on `clusters`. Never into a chat, never into a command line.
-3. `sign-in/up`, then [start Keycloak again](machine.md#talk-to-a-cluster).
-4. Sign in once yourself. Then delete the old one on GitHub.
+1. An owner makes a new client secret on the page of the App.
+2. In `/srv/secrets/sign-in` on `clusters`, keep the old one: `cp -p github-client-secret github-client-secret.before`. Type `read -rs w; ( umask 077; printf %s "$w" > github-client-secret ); unset w`, and paste the new one: it shows nowhere. Never into a chat, never into a command line. Another App has another number too, so do the same with `github-client-id`.
+3. In `/srv/clusters`: `sign-in/up`. Two minutes later Keycloak has both. It need not start again.
+4. Sign in once yourself. It does not work? Put the `.before` files back, and do step 3 once more.
+5. It works? Delete the old secret on GitHub, and the `.before` files.
 
 ## 2. You want to change something
 
