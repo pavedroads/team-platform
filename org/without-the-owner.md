@@ -39,7 +39,7 @@ Something is broken right now? First [The first five minutes](first-five-minutes
 **For good, and there is no note.** Then the organisation, the domain and the machine are lost to us, but the work is not:
 
 - GitHub says it itself: with one owner who can't be reached, the projects of an organisation [can become inaccessible](https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/maintaining-ownership-continuity-for-your-organization). Ask GitHub's support, and do not wait for the answer.
-- The 13 repositories of the platform that are public have the licence MIT. Copy them into a new organisation. It needs five Apps of its own, and its own name in the files where ours stands today.
+- The 13 repositories of the platform that are public have the licence MIT. Copy them into a new organisation. It needs six Apps of its own, and its own name in the files where ours stands today. The numbers of our Apps and of their accounts have to go too: begin with `words.js` in `company-specs`, and search every repository for the old ones.
 - The clusters come up from nothing in about an hour, on a Linux computer with Docker and `/dev/kvm`. New keys are made on the way. [How](https://github.com/pavedroads/platform-clusters#try-it).
 - What is really gone: the data of the demo, all yeses and passkeys, and the name `pavedroads.dev` after its last day.
 

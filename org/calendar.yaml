@@ -132,7 +132,7 @@ nats-images:
   page: machine.md
   source: https://github.com/pavedroads/platform-images
 github-apps-without-a-key:
-  what: Three Apps sign in without a key. For GitHub this is a public preview. No day known. Is it still there, and did it change
+  what: Three of our six Apps prove who they are without a key. For GitHub this is a public preview. No day known. Is it still there, and did it change
   day: 2027-03-25
   every: 3 months
   who: security

@@ -28,7 +28,7 @@ Being out for an hour costs little. Do not wait until you are sure.
 
 1. **They hide their e-mail address first**: GitHub, their own settings, Emails, "Keep my email addresses private". Otherwise it stands in their first commit, in public, for ever.
 2. They switch on a second factor on GitHub. Without it they can't join.
-3. We need the number of their account. GitHub shows it at `https://api.github.com/users/a-real-account`, as `id`. A name can go to somebody else, a number can't.
+3. We need the number of their account. GitHub shows it at `https://api.github.com/users/a-real-account`, as `id`. A name can go to somebody else, a number can't. Ask them on a call whether the account is theirs.
 4. A pull request in `company-org`: their number in `accounts.yaml`, and their name in the file of their team. An approver of the team and somebody from Security agree. **Today all five teams are invented. There a real account stands beside the person that it plays**, such as `elin-berg: {role: platform, playedBy: a-real-account}`. A line of its own would make one more invented person: the account gets into no team, and can't sign in.
 5. GitHub invites them. The invitation is good for seven days.
 6. The owner lets their SSH key open [the door](machine.md#the-door), and nothing else.
@@ -40,7 +40,7 @@ The very first passkey of all is confirmed at the console of the approval machin
 
 | Look at | It may be |
 |---|---|
-| their team file, and `accounts.yaml` | the line or the number is missing, or in an invented team `playedBy`. A new account has a new number |
+| their team file, and `accounts.yaml` | the line or the number is missing, or in an invented team `playedBy`. Then the sign-in says "Your GitHub account is known now, and nothing is open yet". A new account has a new number |
 | `away` in their line | they are marked as away until that day |
 | their invitation on GitHub | it ends after seven days. An owner sends a new one |
 | what `people` prints | `HELD`: see below |
@@ -98,4 +98,5 @@ On 25 December 2026:
 - Every door has one person, the owner. So nobody hears when a strong account is used.
 - The hourly check on people only adds. An owner puts somebody out by hand. [Its last run](https://github.com/pavedroads/company-org/actions/workflows/people.yml) is red until that is done, and its last lines say what is missing.
 - Nobody has gone through "Somebody comes" to the end.
+- Whoever has the door can sign in once before they have a line. That opens nothing. Pave does not ask the sign-in about it yet, so a person asks them whether the account is theirs.
 - Who reads which app on the pages of OpenRiti stands in a file of its own, written by hand: [`openriti-rights.yaml`](https://github.com/pavedroads/platform-clusters/blob/main/sign-in/openriti-rights.yaml) in `platform-clusters`. People follow `teams/` there by themselves. A new team or a new app does not: Platform adds its lines.

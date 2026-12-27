@@ -30,7 +30,7 @@ GitHub lets no program press them. The check reads the first nine every hour and
 4. Only owners create a team.
 5. Only owners delete an issue.
 6. The first branch is called `main`.
-7. The Apps that are installed are those in `settings/apps.yaml`.
+7. The Apps that are installed are those in `settings/apps.yaml`, without `sign-in`: that one is installed nowhere.
 8. No personal token is let in, and none waits.
 9. Everybody can read each of our images.
 
@@ -38,7 +38,7 @@ GitHub shows the next ten to no program. Security looks at them **once a month**
 
 1. Personal tokens are off.
 2. Only owners ask for an App or install one.
-3. Each App trusts the workflow in the table below, and no other. It has no key that we do not know.
+3. Each App trusts the workflow in the table below, and no other. We have a key for `pave` and `pave-approval` only, and a client secret for `sign-in` only. [Three things more](sign-in.md#1-the-app-that-people-sign-in-with) are right at `sign-in`: its address, the end of its tokens, and "Device flow".
 4. Nobody has a right on every board.
 5. Only owners change who sees a board.
 6. Members publish public containers only.
@@ -51,9 +51,9 @@ GitHub shows the next ten to no program. Security looks at them **once a month**
 
 **An image that nobody can read?** The hourly check names it. An owner opens it: the page of the package, "Package settings", "Change visibility". Never switch on a clean-up of versions without a name: our signatures are such versions.
 
-## Our five Apps
+## Our six Apps
 
-On GitHub their names begin with `pavedroads-`.
+On GitHub their names begin with `pavedroads-`. Our programs go by numbers, never by these names. The number of each App stands in [`settings/apps.yaml`](https://github.com/pavedroads/company-org/blob/main/settings/apps.yaml). The number of its account, which GitHub shows at whatever an App writes, stands under `robots` in [`company-specs`](https://github.com/pavedroads/company-specs#a-robot-goes-by-its-number). The two are not the same.
 
 | App | What it may do | How it proves who it is |
 |---|---|---|
@@ -61,7 +61,8 @@ On GitHub their names begin with `pavedroads-`.
 | `pave-approval` | write checks and issues. Read code, pull requests and proofs | a key. It lies in the key service of the approval machine |
 | `org-admin` | write members, repositories, pages and boards | no key. Trusts `people.yml` on `main` of `company-org`, started by a push, by the clock or by Pave |
 | `org-settings` | write the settings of the organisation and of repositories. See which personal tokens are let in | no key. Trusts `settings.yml` on `main` of `company-org`, started by a push, by the clock or by Pave |
-| `porthos` | read code, write issues and proofs, in `security-scanning` and `security-scanning-results` only | no key. Trusts `look.yml` on `main` of `security-scanning`, started by the clock or by Pave. People also sign in through this App |
+| `security-scanning` | read code, write issues and proofs, in `security-scanning` and `security-scanning-results` only. Our scanner Porthos works with it | no key. Trusts `look.yml` on `main` of `security-scanning`, started by the clock or by Pave |
+| `sign-in` | nothing. It says who somebody is when they [sign in](sign-in.md#1-the-app-that-people-sign-in-with), and is installed nowhere | no key. Our sign-in shows a client secret, which lies on the machine `clusters` |
 
 Never give an App one more right to make an error go away. A new right is a change in `settings/apps.yaml`, and Security agrees to it.
 
@@ -69,7 +70,8 @@ Never give an App one more right to make an error go away. A new right is a chan
 
 1. Is it still there, and not suspended? Settings of the organisation, GitHub Apps.
 2. `pave` or `pave-approval`: is its key still on its page on GitHub? If not, it needs a new one, see below.
-3. One of the other three, with the words "Federated credential authentication failed": its trust does not fit the run. Compare repository, file, branch and event with the table above. Settings of the organisation, GitHub Apps, the App, Credentials, "Workload federation".
+3. `org-admin`, `org-settings` or `security-scanning`, with the words "Federated credential authentication failed": its trust does not fit the run. Compare repository, file, branch and event with the table above. Settings of the organisation, GitHub Apps, the App, Credentials, "Workload federation".
+4. `sign-in`: it is installed nowhere, so it is not on the page of step 1. An owner finds it in the settings of the organisation, Developer settings, GitHub Apps. What to do stands in [Nobody can sign in](sign-in.md#nobody-can-sign-in).
 
 ## An App needs a new key
 
@@ -81,23 +83,19 @@ Only an owner can do this. GitHub does not let anybody delete the last key of an
 4. Bring the file in with `up pave_key` in [platform-clusters](https://github.com/pavedroads/platform-clusters), or with `key-service/up app` in the folder `approval` of [security-guardrails](https://github.com/pavedroads/security-guardrails). Hand the file over by standard input, as the script says.
 5. Delete the file. Then delete the old key on GitHub.
 
-For the three Apps without a key: do step 1, delete the older key, and delete the file without using it. Then nobody has a key for this App.
+For `org-admin`, `org-settings` and `security-scanning`: do step 1, delete the older key, and delete the file without using it. Then nobody has a key for this App. With `sign-in` that was done on its first day. Never make one for it.
 
-## If GitHub ends the sign-in without a key
+## If GitHub ends the way without a key
 
-It is a [public preview](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps), so it can change. Then the hourly checks and the daily look stand still, and nothing else. The way out: each of the three Apps gets a key again, in a key service and never in a secret of GitHub.
-
-## The sixth App waits for a yes
-
-`sign-in` will be for one thing: to sign people in. It has no right at all, and it is open to everybody. Until the owner says yes, people sign in through `porthos`. Only members can use that one, so somebody new has to send us their number first: see [People](people.md#somebody-comes).
+It is a [public preview](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps), so it can change. Then the hourly checks and the daily look stand still, and nothing else. The way out: `org-admin`, `org-settings` and `security-scanning` each get a key again, in a key service and never in a secret of GitHub.
 
 ## Not there yet
 
-On 25 December 2026:
+On 27 December 2026:
 
 - The hourly check of [settings](https://github.com/pavedroads/company-org/actions/workflows/settings.yml) ends well. The one of [people](https://github.com/pavedroads/company-org/actions/workflows/people.yml) ends red until an owner has done by hand what its last lines name.
 - The check on people only adds. An owner takes somebody out by hand.
 - The rules on `main` stand in every public repository of ours. The check `approval` is needed for a merge in the five apps, in each new app and in `platform-deployments`. In the others it shows and waits, and GitHub merges without it: a yes there needs a real person with a passkey, and nobody has one.
 - The rule for versions is missing in our seven tools: `platform-agents`, `platform-archetypes`, `platform-cli`, `platform-clusters`, `platform-workflows`, `security-guardrails` and `security-scanning`. Each has its first version since 26 December 2026, and a person made it. A tool gets the rule once Pave has brought out a version of it with `pave release promote`. That needs the yes of a real person with a passkey, and nobody has one.
-- The first keys of the three Apps without a key are not thrown away.
+- `sign-in` is there since 27 December 2026. Nobody from outside the organisation has come through it yet.
 - Nobody has renewed the key of an App in this way yet.

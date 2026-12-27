@@ -96,7 +96,7 @@ All in `/srv/secrets`. Only the user `demo` reads them. To renew one: take the f
 | `staff-door/` | signs the cookie of our own people at the pages that an app has for them | `up programs`. Everybody signs in there once more |
 | `lines-nonprod`, `lines-production` | may write lines, reads none | take the Secret `opensearch-admin-credentials` away in that cluster, then `up collect`. Then start the DaemonSet `fluent-bit` again, in `openriti-observability-plane` there: it reads the password only when it starts. `check` twice: the number of lines has to grow |
 | `sign-in/seed` | the passwords of all invented people | [A new seed](sign-in.md#5-a-new-seed) |
-| `sign-in/github-client-secret` | our sign-in may ask GitHub who somebody is | [The App that people sign in with](sign-in.md#1-the-app-that-people-sign-in-with) |
+| `sign-in/github-client-secret` | our sign-in may ask GitHub who somebody is. It belongs to the number in `github-client-id` beside it | [The App that people sign in with](sign-in.md#1-the-app-that-people-sign-in-with) |
 | `portal/` | the portal and the sign-in know each other | `sign-in/up`, then `sign-in/up settings` |
 | `letters/` | opens a secret that a team sent for an app | `up letters`. It prints a new public half: that goes into `letterbox/keys/` of [platform-clusters](https://github.com/pavedroads/platform-clusters), and into a new version of the command `pave`. Then [start the letterbox again](machine.md#talk-to-a-cluster) |
 
@@ -130,13 +130,13 @@ In `~/pavedroads`:
 ## Keys of a person
 
 - **The passkey for a yes**, at `approve.pavedroads.localhost`. Lost: [My key is gone](https://pavedroads.github.io/company-handbook/do/my-key-is-gone/).
-- **The passkey for the sign-in.** Lost: sign in through GitHub and make a new one.
+- **The passkey for the sign-in.** Lost: [The sign-in asks for the key that is gone](https://pavedroads.github.io/company-handbook/do/my-key-is-gone/#the-sign-in-asks-for-the-key-that-is-gone).
 - **The emergency key**, for whoever is on call. It can only go back a version or stop an app.
 
 ## What has no key
 
 - Building, signing and copying images: GitHub vouches for each run. There is nothing to steal.
-- Three of our five Apps: see [GitHub](github.md#our-five-apps).
+- Three of our six Apps: GitHub vouches for each of their runs, see [GitHub](github.md#our-six-apps). A fourth one, `sign-in`, has no key either, but it has a client secret: that is `sign-in/github-client-secret` above.
 - A laptop: no secret of ours goes there.
 
 ## Not there yet
