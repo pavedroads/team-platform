@@ -24,7 +24,7 @@ Today the organisation pays for one thing: the domain. The computer and its powe
 | a key for a language model | when our agents are to work for real. Today a stand-in answers | by use. An agent stops at £2 a task. Its tests before the first real work are 226 tasks, so £452 at most. Set a limit at the maker first |
 | telephone and SMS for alarms | when an issue on GitHub does not wake anybody up | by use |
 | a key service outside the computer | when somebody else's money or data depends on us | by use |
-| a second computer | when one is not enough for "always there" | once |
+| two more computers, each in a place of its own | when payments have to go on while one of them is down. [This is how it would look](https://pavedroads.github.io/company-handbook/understand/high-availability/) | once |
 
 Prices from [GitHub](https://github.com/pricing), seen on 25 December 2026. The budgets in the files of the teams are invented, and nobody pays them.
 
