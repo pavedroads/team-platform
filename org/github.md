@@ -20,6 +20,8 @@ Settings are files in `settings/` of the repository [company-org](https://github
 | the Apps that may be here | `settings/apps.yaml` |
 | the list of buttons below | `settings/buttons.yaml` |
 
+[What each file is for](https://github.com/pavedroads/company-org/tree/main/settings#readme), with a picture of our Apps. [How the programs behind it work](https://github.com/pavedroads/company-org/tree/main/programs#readme).
+
 ## Buttons that only an owner can press
 
 GitHub lets no program press them. The check reads the first nine every hour and tells us when one is wrong.
@@ -38,7 +40,7 @@ GitHub shows the next ten to no program. Security looks at them **once a month**
 
 1. Personal tokens are off.
 2. Only owners ask for an App or install one.
-3. Each App trusts the workflow in the table below, and no other. We have a key for `pave` and `pave-approval` only, and a client secret for `sign-in` only. [Three things more](sign-in.md#1-the-app-that-people-sign-in-with) are right at `sign-in`: its address, the end of its tokens, and "Device flow".
+3. Each App sits where the table below says, and trusts the workflow there and no other. We have a key for `pave` and `pave-approval` only, and a client secret for `sign-in` only. [Three things more](sign-in.md#1-the-app-that-people-sign-in-with) are right at `sign-in`: its address, the end of its tokens, and "Device flow".
 4. Nobody has a right on every board.
 5. Only owners change who sees a board.
 6. Members publish public containers only.
