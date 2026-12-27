@@ -43,7 +43,7 @@ While this lasts nobody can say yes either. Production goes on.
 3. An app has to go back now, or to stop: open `http://by-hand.production.pavedroads.localhost:7080` and touch your emergency key. [How it goes](https://pavedroads.github.io/company-handbook/do/go-back-by-hand/). **On 25 December 2026 no real person has such a key yet.** Without one, wait for Pave. It harms customers, and you can't wait? Then two things are left. The first: [block its image](#a-stranger-is-inside), and take its pods in production away, so that no new one starts. Nobody has tried that with a real app. The last one is `power off` inside `clusters`: it stops all of production.
 4. A new version has to go out now: **not there yet either.** It waits for Pave.
 
-The page for a yes still works. Everything that waited goes on when Pave is back.
+The approval page still works. Everything that waited goes on when Pave is back.
 
 ## No yes goes through
 
@@ -100,7 +100,7 @@ Do not wait until you are sure. Go to [the first move for each key](keys.md#a-ke
 |---|---|---|
 | [Stop one app](https://pavedroads.github.io/company-handbook/do/stop-something/) | that app | everything else |
 | Block one image: one person of Security, on [the page for a bad hour](http://approve.pavedroads.localhost:7080/hurry/block). The clusters hear of it from `main` of [`blocked.yaml`](https://github.com/pavedroads/security-guardrails/blob/main/blocked.yaml), within five minutes. Pave or GitHub is down? See [below](#block-an-image-by-hand) | every new start of that image | a copy that runs already |
-| Suspend the App `pave` on GitHub (an owner, in the settings of the organisation) | everything that Pave does on GitHub | production |
+| Suspend the App `platform` on GitHub (an owner, in the settings of the organisation) | everything that Pave does on GitHub | production |
 | `machine compose stop approval` | every new version in production, every alarm | production |
 | Set Keycloak to [0 copies](machine.md#talk-to-a-cluster) | every sign-in, within five minutes | production |
 | `power off` inside `clusters` | all three clusters, also production | the approval machine |

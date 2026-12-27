@@ -96,7 +96,7 @@ With 0 copies a program stands still, with 1 it runs. To start one again: 0, the
 
 Afterwards:
 
-1. An owner makes [a new key for the App `pave`](github.md#an-app-needs-a-new-key). So do not begin without an owner.
+1. An owner makes [a new key for the App `platform`](github.md#an-app-needs-a-new-key). So do not begin without an owner.
 2. `up letters`. If it prints a public half, that goes into `letterbox/keys/` of [platform-clusters](https://github.com/pavedroads/platform-clusters) by a pull request, and into a new version of the command `pave`.
 3. `copies/back`, and then one line for each database of an app that says `NEW`.
 4. Every team sets its secrets again. The passkeys for a yes stay: they lie on `approval`.
