@@ -40,7 +40,7 @@ GitHub shows the next ten to no program. Security looks at them **once a month**
 
 1. Personal tokens are off.
 2. Only owners ask for an App or install one.
-3. Each App sits where the table below says, and trusts the workflow there and no other. We have a key for `pave` and `pave-approval` only, and a client secret for `sign-in` only. [Three things more](sign-in.md#1-the-app-that-people-sign-in-with) are right at `sign-in`: its address, the end of its tokens, and "Device flow".
+3. Each App sits where the table below says, and trusts the workflow there and no other. We have a key for `platform` and `approval` only, and a client secret for `sign-in` only. [Three things more](sign-in.md#1-the-app-that-people-sign-in-with) are right at `sign-in`: its address, the end of its tokens, and "Device flow".
 4. Nobody has a right on every board.
 5. Only owners change who sees a board.
 6. Members publish public containers only.
@@ -55,15 +55,15 @@ GitHub shows the next ten to no program. Security looks at them **once a month**
 
 ## Our six Apps
 
-On GitHub their names begin with `pavedroads-`. Our programs go by numbers, never by these names. The number of each App stands in [`settings/apps.yaml`](https://github.com/pavedroads/company-org/blob/main/settings/apps.yaml). The number of its account, which GitHub shows at whatever an App writes, stands under `robots` in [`company-specs`](https://github.com/pavedroads/company-specs#a-robot-goes-by-its-number). The two are not the same.
+On GitHub their names begin with `pavedroads-`, and each has [its own icon](https://github.com/pavedroads/company-org/tree/main/settings#the-icons). Our programs go by numbers, never by these names. The number of each App stands in [`settings/apps.yaml`](https://github.com/pavedroads/company-org/blob/main/settings/apps.yaml). The number of its account, which GitHub shows at whatever an App writes, stands under `robots` in [`company-specs`](https://github.com/pavedroads/company-specs#a-robot-goes-by-its-number). The two are not the same.
 
 | App | What it may do | How it proves who it is |
 |---|---|---|
-| `pave` | write code, pull requests, workflows, issues and deployments. Read checks, runs and proofs | a key. It lies in the key service of the cluster `platform` |
-| `pave-approval` | write checks and issues. Read code, pull requests and proofs | a key. It lies in the key service of the approval machine |
+| `platform` | write code, pull requests, workflows, issues and deployments. Read checks, runs and proofs | a key. It lies in the key service of the cluster `platform` |
+| `approval` | write checks and issues. Read code, pull requests and proofs | a key. It lies in the key service of the approval machine |
 | `org-admin` | write members, repositories, pages and boards | no key. Trusts `people.yml` on `main` of `company-org`, started by a push, by the clock or by Pave |
 | `org-settings` | write the settings of the organisation and of repositories. See which personal tokens are let in | no key. Trusts `settings.yml` on `main` of `company-org`, started by a push, by the clock or by Pave |
-| `security-scanning` | read code, write issues and proofs, in `security-scanning` and `security-scanning-results` only. Our scanner Porthos works with it | no key. Trusts `look.yml` on `main` of `security-scanning`, started by the clock or by Pave |
+| `security-scanning` | read code, write issues and proofs, in `security-scanning` and `security-scanning-results` only. Our scanner works with it | no key. Trusts `look.yml` on `main` of `security-scanning`, started by the clock or by Pave |
 | `sign-in` | nothing. It says who somebody is when they [sign in](sign-in.md#1-the-app-that-people-sign-in-with), and is installed nowhere | no key. Our sign-in shows a client secret, which lies on the machine `clusters` |
 
 Never give an App one more right to make an error go away. A new right is a change in `settings/apps.yaml`, and Security agrees to it.
@@ -71,7 +71,7 @@ Never give an App one more right to make an error go away. A new right is a chan
 ## An App of ours does not work
 
 1. Is it still there, and not suspended? Settings of the organisation, GitHub Apps.
-2. `pave` or `pave-approval`: is its key still on its page on GitHub? If not, it needs a new one, see below.
+2. `platform` or `approval`: is its key still on its page on GitHub? If not, it needs a new one, see below.
 3. `org-admin`, `org-settings` or `security-scanning`, with the words "Federated credential authentication failed": its trust does not fit the run. Compare repository, file, branch and event with the table above. Settings of the organisation, GitHub Apps, the App, Credentials, "Workload federation".
 4. `sign-in`: it is installed nowhere, so it is not on the page of step 1. An owner finds it in the settings of the organisation, Developer settings, GitHub Apps. What to do stands in [Nobody can sign in](sign-in.md#nobody-can-sign-in).
 

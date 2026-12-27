@@ -11,14 +11,14 @@ Do not wait until you are sure. The first move takes one person.
 | a person's GitHub account, passkey or laptop | Security [puts them out](people.md#in-a-hurry) | they come back when Security has seen or heard them |
 | the owner's account on GitHub | the owner: end all sessions, new password, new recovery codes. Nobody else can do it for them | look through their SSH keys, tokens and Apps there, then through the log of the organisation |
 | the account at the registrar | the owner: the same there, and see that the name is locked against a move | compare every [record](domain.md#the-records) |
-| the key of the App `pave` or `pave-approval` | an owner makes a new key on the page of the App and deletes the old one | [An App needs a new key](github.md#an-app-needs-a-new-key) |
+| the key of the App `platform` or `approval` | an owner makes a new key on the page of the App and deletes the old one | [An App needs a new key](github.md#an-app-needs-a-new-key) |
 | the secret of the App that people sign in with | an owner makes a second one there and deletes the old one | [The App that people sign in with](sign-in.md#1-the-app-that-people-sign-in-with) |
 | a partner's key | the partner closes it | [set the new one](https://pavedroads.github.io/company-handbook/do/set-a-secret/) |
 | a file in `/srv/secrets` | renew it: [the table](#files-on-the-machine-clusters) | look in the logs for who used it |
 | an SSH key that opens the computer or a machine | take its line out of `authorized_keys`, in both machines and on the computer, and its file out of `~/pavedroads/keys` | look at who came in |
 | the owner's own SSH key | the same, and lock a new [copy](#the-copy-of-the-key-that-opens-the-approval-machine) with `age` for a new key | destroy the old copies |
 | the file `key` of the script `machine` | [change it](#files-on-the-computer) | look at who came in |
-| the whole computer, or its disk | suspend the Apps `pave` and `pave-approval` on GitHub | everything on it counts as known: renew all of this page |
+| the whole computer, or its disk | suspend the Apps `platform` and `approval` on GitHub | everything on it counts as known: renew all of this page |
 | the key `permit` | Security, in [`/srv/clusters`](machine.md): take away `rules/trust/permit.pub`, then `rules/up rules`. No new copy of an app starts in production any more. What runs goes on. The letterbox of production trusts this key too: [0 copies](machine.md#talk-to-a-cluster), and take away its ConfigMap `permit-key` | the same in a pull request, or the old half is back as soon as somebody brings `/srv/clusters` up to `main`. Then [make the key service again](#make-a-key-service-again) |
 
 ## The four key services
@@ -27,14 +27,14 @@ All four are OpenBao. No key comes out of them again: they sign, or they hand a 
 
 | Where | What it holds | Who may use it |
 |---|---|---|
-| the machine `approval` | `permit`: without it nothing starts in production | the program `pave-approval` |
-| | `pave-approval-calls`: with it `pave-approval` proves to Pave who it is | the same |
-| | `pave-approval-app`: the key of the App `pave-approval` | the same |
-| cluster `platform` | the key of the App `pave` | the program `pave-api` |
+| the machine `approval` | `permit`: without it nothing starts in production | the approval service |
+| | `approval-calls`: with it the approval service proves to Pave who it is | the same |
+| | `approval-app`: the key of the App `approval` | the same |
+| cluster `platform` | the key of the App `platform` | the program `pave-api` |
 | cluster `nonprod` | the secrets of apps in development and in staging | each app its own |
 | cluster `production` | the secrets of apps in production | each app its own |
 
-On the approval machine every question to the service stands in `/var/log/openbao/audit.log`.
+On the approval machine every question to the key service stands in `/var/log/openbao/audit.log`.
 
 ## What opens a key service
 
@@ -62,15 +62,30 @@ It is a file, `openbao-seal.age`. Only the owner's own SSH key opens it.
 
 You need this when its key is lost, or when an App needs a new key.
 
-**The approval machine.** Two people, one from Platform and one from Security. Choose a quiet hour.
+**The approval machine.** Two people, one from Platform and one from Security. First answer one question: **can somebody else ever have had the old keys?** All commands run as root on `approval`, in the folder `approval/` of [security-guardrails](https://github.com/pavedroads/security-guardrails). `public` writes two halves into its folder: `permit.pub` and `approval.jwks.json`.
 
-1. On `approval`: stop OpenBao, empty `/opt/openbao/data`, start OpenBao. It makes a new `permit` and a new `pave-approval-calls`.
-2. `key-service/up app` brings in the key of the App, from a new file. The script lies in `approval/` of [security-guardrails](https://github.com/pavedroads/security-guardrails).
-3. Start the unit `pave-approval` again. It would use its old pass for up to 16 minutes.
-4. `key-service/up public FOLDER` writes two public halves into that folder: `permit.pub` and `approval.jwks.json`.
-5. Both go to `rules/trust/` in [platform-clusters](https://github.com/pavedroads/platform-clusters), in one pull request that Security reads. [Bring it in](machine.md#how-a-change-gets-in) with these steps: `rules/up rules`, `up programs`, `up letters`.
-6. [Start again](machine.md#talk-to-a-cluster) `people`, `letterbox-production` and, once it is there, `pave-api`. They may read the new halves only when they start.
-7. Put every app live once more. Old permits do not count any more, so until then no new copy of an app starts in production. What runs goes on.
+*Nobody can.* You only want new keys, for example because a key gets another name. Every yes for production stays, and the page is away for some seconds.
+
+1. `key-service/up beside` starts a second, empty key service next to the first one. It makes a new `permit` and a new `approval-calls`.
+2. `BESIDE=yes key-service/up app < app.pem` brings in the key of the App, and `BESIDE=yes key-service/up public FOLDER` the two halves.
+3. In `/opt/approval/now`, the next command lists the permits of production. With `sign` in place of `show` each gets a second signature, by the new key. `OLD.pub` is today's `rules/trust/permit.pub`.
+
+   ```
+   KEY_SERVICE=http://127.0.0.1:8210 NODE_EXTRA_CA_CERTS=/etc/approval/store-ca.crt /opt/node/bin/node again.ts OLD.pub show APP...
+   ```
+
+4. Both halves go to `rules/trust/` in [platform-clusters](https://github.com/pavedroads/platform-clusters), in one pull request that Security reads. A test there says where else `approval.jwks.json` stands. Then [`rules/up rules`](machine.md#how-a-change-gets-in): from now on production counts the new signature, so no release may be on its way.
+5. Now without a pause: `key-service/up swap` on `approval`, start the unit `approval` again, then `up programs` and `up letters` in `/srv/clusters`, and [start again](machine.md#talk-to-a-cluster) `letterbox-production` and `pave-api`: they read the new halves only when they start. The program `people` takes them by itself within two minutes. Until then all three refuse the approval service, and what it wants to tell them waits. Last comes the outer door for looks, [`programs/look-door.yaml`](https://github.com/pavedroads/platform-clusters/blob/main/programs/look-door.yaml).
+6. All is well? Take `/opt/openbao/data.before` away. Whoever has that folder and the chip of the computer has the old keys.
+
+*Somebody can,* or the old key is lost. Then nothing that it signed counts any more. Choose a quiet hour.
+
+1. Stop OpenBao, empty `/opt/openbao/data`, start OpenBao. It makes a new `permit` and a new `approval-calls`.
+2. `key-service/up app` brings in the key of the App, from a new file.
+3. Start the unit `approval` again. It would use its old pass for up to 16 minutes.
+4. `key-service/up public FOLDER`, and the two halves go the way of step 4 above.
+5. `up programs` and `up letters`, then start again `letterbox-production` and `pave-api`, and bring in `programs/look-door.yaml`.
+6. Put every app live once more. Old permits do not count any more, so until then no new copy of an app starts in production. What runs goes on.
 
 **In a cluster.** Nobody has tried this yet. Do it in `nonprod` first.
 
@@ -107,11 +122,11 @@ Choose a quiet hour for `up collect`: it can start the network inside `nonprod` 
 | File | What it opens |
 |---|---|
 | `/etc/openbao/*.password` | the two users of the key service there: one signs, one brings in the key of the App |
-| `/etc/pave-approval/pave-approval.password` | the first of these two, for the program |
-| `/etc/pave-approval/store.password` | the signed store, to add permits |
-| `/etc/pave-approval/stand-in.seed` | the passkeys of the invented people. **It must never meet** `sign-in/seed`: whoever has both can play two people |
+| `/etc/approval/approval.password` | the first of these two, for the program |
+| `/etc/approval/store.password` | the signed store, to add permits |
+| `/etc/approval/stand-in.seed` | the passkeys of the invented people. **It must never meet** `sign-in/seed`: whoever has both can play two people |
 
-Its memory of every yes and every passkey is `/var/lib/pave-approval/approval.db`. It is no key, but without it everybody has to add their passkey again.
+Its memory of every yes and every passkey is `/var/lib/approval/approval.db`. It is no key, but without it everybody has to add their passkey again.
 
 ## Files on the computer
 
@@ -141,9 +156,10 @@ In `~/pavedroads`:
 
 ## Not there yet
 
-On 25 December 2026:
+On 27 December 2026:
 
-- Nobody has made a key service again, renewed a file, or opened the approval machine with the copy after a real loss.
+- Nobody has renewed a file, or opened the approval machine with the copy after a real loss.
+- A key service was made again once, that day, for new names. Nobody has walked the other way yet, the one for when somebody can have had the old keys.
 - A copy that only two people together can open is planned.
 - The door for the emergency key stands, and no real person has a key for it.
 - Whoever holds the whole computer holds its keys. Only a key service outside the computer would change that, and it [costs money](costs.md).
