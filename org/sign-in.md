@@ -88,8 +88,8 @@ Read the [list of changes](https://www.keycloak.org/docs/latest/upgrading/). Thr
 
 ## Not there yet
 
-On 25 December 2026:
+On 28 December 2026:
 
-- No real person has come in to the end. The last button in the browser was not pressed.
+- Only one real person has come in so far: the owner, on 28 December 2026, with GitHub and a passkey.
 - The database of the sign-in was never lost. It has its copies since 25 December 2026. The first one was brought back beside it, and every table had as many rows. [The way back after a loss](first-five-minutes.md#a-database-is-lost) was tried with other databases.
 - Nobody has tried the way back in when we are locked out.

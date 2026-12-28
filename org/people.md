@@ -36,7 +36,7 @@ Being out for an hour costs little. Do not wait until you are sure.
 6. The owner lets their SSH key open [the door](machine.md#the-door), and nothing else.
 7. They add two passkeys on the approval page. Security confirms the first one, after seeing or hearing them. They keep the second one in another place.
 
-The very first passkey of all is confirmed at the console of the approval machine, by two people.
+The very first passkey of all is confirmed at the console of the approval machine, by two people. On 28 December 2026 the owner did it alone, because there is no second real person yet.
 
 ## Somebody can not come in
 
