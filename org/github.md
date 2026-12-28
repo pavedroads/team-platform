@@ -97,7 +97,7 @@ On 28 December 2026:
 
 - The hourly check of [settings](https://github.com/pavedroads/company-org/actions/workflows/settings.yml) ends well. The one of [people](https://github.com/pavedroads/company-org/actions/workflows/people.yml) ends red until an owner has done by hand what its last lines name.
 - The check on people only adds. An owner takes somebody out by hand.
-- The rules on `main` stand in every public repository of ours. The check `approval` is needed for a merge in the five apps, in each new app, in `platform-deployments` and, since 28 December 2026, in `company-specs`. In the others it shows and waits, and GitHub merges without it.
+- The rules on `main` stand in every public repository of ours. The check `approval` is needed for a merge in the five apps, in each new app, in `platform-deployments` and, since 28 December 2026, in `company-specs`. In the others it only shows, and GitHub merges without it. What the owner wrote alone in our own repositories [passes it without a key](https://github.com/pavedroads/security-guardrails#who-says-yes), until a second real person is there.
 - The rule for versions is missing in our seven tools: `platform-agents`, `platform-archetypes`, `platform-cli`, `platform-clusters`, `platform-workflows`, `security-guardrails` and `security-scanning`. Each has its first version since 26 December 2026, and a person made it. A tool gets the rule once Pave has brought out a version of it with `pave release promote`. That needs the yes of a real person, and no tool has gone this way yet.
 - `sign-in` is there since 27 December 2026. Nobody from outside the organisation has come through it yet.
 - Nobody has renewed the key of an App in this way yet.
