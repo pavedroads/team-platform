@@ -106,7 +106,7 @@ Afterwards:
 `machine snap clusters before-the-change` takes a picture of the disk. The machine is off for a moment. `machine back` brings that disk back, `machine drop` throws the picture away.
 
 - The picture lies on the same disk. It helps against a bad change, not against a broken disk.
-- Never go back on `approval` once real people have said yes there. It would forget passkeys and every yes since then.
+- Never go back on `approval` once real people have said yes there. It would forget passkeys and every yes since then. Did it happen anyway? The sign-in notices it: whoever was put out since then stays out by a line by hand, and the log of the program `people` says who. Put them out on [the page](http://approve.pavedroads.localhost:7080/hurry/out) once more.
 
 ## Copies of data
 

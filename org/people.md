@@ -15,14 +15,16 @@ Somebody has to go **now**. One person from Security does it alone:
     $ /srv/tools/kubectl --context k3d-platform -n sign-in exec deploy/people -- /nodejs/bin/node /app/main.ts out owen-price amara-mensah
     ```
 
-    It answers `owen-price was put out by amara-mensah`. An error that says "does not answer" means that Keycloak itself is silent: set it to [0 copies](machine.md#talk-to-a-cluster). Then nobody signs in any more, and every pass ends within five minutes.
+    A real account goes by the number that GitHub gave it, because a name can go to somebody else. The program finds the number of everybody who has a line in `company-org`. It does not know the name? Then type the number.
+
+    It answers `owen-price is on the list of those who are out now. amara-mensah says so`. **They stay out until somebody types the same line with `in` in place of `out`.** An error that says "does not answer" means that Keycloak itself is silent: set it to [0 copies](machine.md#talk-to-a-cluster). Then nobody signs in any more, and every pass ends within five minutes.
 3. On GitHub, an owner removes them from the organisation (People).
 4. After the page, Pave takes their line and their number out of `company-org` by itself. **After the way by hand, do it on the same day**, or the check invites them again.
 5. Did they have a [strong account](#a-strong-account), or a key for the door? Close those too.
 
 Being out for an hour costs little. Do not wait until you are sure.
 
-**They may come in again?** Two people say so on the same page, one of them from Security. Pave asks in `company-org` for what it took out, and somebody from Security reads that change. The page says "is in again" when all of it is done. Then they need a new passkey, because theirs are gone.
+**They may come in again?** Two people say so on the same page, one of them from Security. Pave asks in `company-org` for what it took out, and somebody from Security reads that change. The page says "is in again" when all of it is done. Then they need a new passkey, because theirs are gone. Were they put out by hand too? Then they also come in by hand.
 
 ## Somebody comes
 
@@ -53,7 +55,7 @@ The very first passkey of all is confirmed at the console of the approval machin
 3. Take their SSH key off the computer.
 4. An owner removes them from the organisation on GitHub (People). The check only adds so far, and takes nobody out.
 
-**Three people, half of a team, or everybody would go at once?** Then the programs take nobody out and print `HELD` with the names. Read them. If it is right, somebody from Security writes exactly these names into the ConfigMap `people-agreed`, namespace `sign-in`. If it is wrong, mend the file in `company-org`. On GitHub the check stops in the same way: [The check has stopped](https://github.com/pavedroads/company-org/blob/main/docs/the-check-has-stopped.md).
+**Three people, half of a team, or everybody would go at once?** Then the programs take nobody out and print `HELD` with the names. Until somebody agrees, all of them can still sign in. One of them has to go now? [The page for a bad hour](http://approve.pavedroads.localhost:7080/hurry/out) has a field for somebody whose line has gone. Read the names. If it is right, somebody from Security writes exactly these names into the ConfigMap `people-agreed`, namespace `sign-in`. If it is wrong, mend the file in `company-org`. On GitHub the check stops in the same way: [The check has stopped](https://github.com/pavedroads/company-org/blob/main/docs/the-check-has-stopped.md).
 
 ## Somebody is away
 
