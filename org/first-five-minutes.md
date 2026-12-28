@@ -82,7 +82,7 @@ The copies lie outside the clusters, and for seven days the store lets nobody de
 4. The same with `now` behind it brings the database back. A small one answers after a minute, under its old name, and nobody has to point an app to it. For `NEW` it is `now instead`: that takes the empty one away first.
 5. Tell the team which minutes are lost. It is five at most, as long as the copies left until the end. If they had stopped before, it is everything since then, and an alarm has told Platform.
 
-- **It was the sign-in?** Whoever was put out in the lost minutes is in again: [put them out](people.md#in-a-hurry) once more.
+- **It was the sign-in?** Whoever was put out in the lost minutes is out again within ten minutes, because the list of who is out stands beside the database. [One line](https://github.com/pavedroads/platform-clusters/blob/main/copies/README.md) does it at once.
 - **It was Pave's?** Its run records of the lost minutes still stand in the copy of the records. The next night Security hears that the two differ, and that is right.
 
 Everything else about that day stands [beside the script](https://github.com/pavedroads/platform-clusters/blob/main/copies/README.md).
